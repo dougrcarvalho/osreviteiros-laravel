@@ -470,7 +470,6 @@ body {
     height: 220px;
     object-fit: cover;
     display: block;
-    cursor: zoom-in;
 }
 .rv-card__sem-imagem {
     height: 220px;

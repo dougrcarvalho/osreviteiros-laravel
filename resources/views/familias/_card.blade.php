@@ -6,8 +6,7 @@
             <img src="{{ $familia->imagem_url }}"
                  alt="{{ $familia->nome }}"
                  class="rv-card__imagem"
-                 loading="lazy"
-                 data-preview="{{ $familia->imagem_url }}">
+                 loading="lazy">
         @else
             <div class="rv-card__sem-imagem"><i class="ti ti-cube"></i></div>
         @endif
