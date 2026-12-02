@@ -48,12 +48,10 @@ class AuthController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
 
-        // Cliente vindo de uma tentativa de abrir o painel não volta para /admin (403)
-        if (! $request->user()->isFuncionario() && str_starts_with((string) $request->session()->get('url.intended'), url('/admin'))) {
-            $request->session()->forget('url.intended');
-        }
+        // Depois do login sempre vai para a biblioteca de famílias
+        $request->session()->forget('url.intended');
 
-        return redirect()->intended(route('familias.index'));
+        return redirect()->route('familias.index');
     }
 
     public function logout(Request $request): RedirectResponse

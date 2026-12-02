@@ -22,6 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->statefulApi();
 
+        // Já logado acessando /login ou /cadastro: vai para a biblioteca de famílias
+        $middleware->redirectUsersTo(fn () => route('familias.index'));
+
         $middleware->web(append: [
             \App\Http\Middleware\EncerrarContaBloqueada::class,
         ]);
