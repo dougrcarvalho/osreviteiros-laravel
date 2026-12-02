@@ -1,6 +1,5 @@
 @php
-    // Plus foi descontinuado: não é mais oferecido
-    $planos = app(\App\Services\PlanoService::class)->todos()->reject(fn ($p) => $p->slug === \App\Models\Plano::PLUS);
+    $planos = app(\App\Services\PlanoService::class)->oferecidos();
     $destaque = \App\Models\Plano::PREMIUM;
     $resumos = [
         'gratis'  => __('Itens gratuitos da biblioteca'),

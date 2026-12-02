@@ -15,9 +15,11 @@ class AuthController extends Controller
 {
     public function showRegister(Request $request, PlanoService $planos): View
     {
+        $oferecidos = $planos->oferecidos();
+
         return view('auth.register', [
-            'planos'       => $planos->todos(),
-            'planoEscolhido' => $planos->porSlug($request->query('plano'))?->slug ?? 'gratis',
+            'planos'         => $oferecidos,
+            'planoEscolhido' => $oferecidos->firstWhere('slug', $request->query('plano'))?->slug ?? 'gratis',
         ]);
     }
 

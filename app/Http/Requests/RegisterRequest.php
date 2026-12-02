@@ -20,7 +20,7 @@ class RegisterRequest extends FormRequest
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'lowercase', 'email:rfc', 'max:255', Rule::unique(User::class)],
             'password' => ['required', 'confirmed', Password::defaults()],
-            'plano'    => ['nullable', 'string', Rule::exists('planos', 'slug')],
+            'plano'    => ['nullable', 'string', Rule::exists('planos', 'slug'), Rule::notIn([\App\Models\Plano::PLUS])],
         ];
     }
 }

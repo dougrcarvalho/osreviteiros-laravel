@@ -13,6 +13,17 @@ class PlanoService
         return Plano::ordenados()->get();
     }
 
+    /**
+     * Planos que podem ser contratados hoje. O Plus é legado: existe só para
+     * quem já assinou e mantém o direito de uso; não é oferecido a ninguém.
+     *
+     * @return Collection<int, Plano>
+     */
+    public function oferecidos(): Collection
+    {
+        return $this->todos()->reject(fn (Plano $p) => $p->slug === Plano::PLUS)->values();
+    }
+
     /** @return Collection<int, Plano> */
     public function pagos(): Collection
     {

@@ -47,6 +47,18 @@ class CadastroTest extends TestCase
         $this->assertFalse(User::first()->hasPlano(), 'Plano pago não pode ser liberado antes do webhook.');
     }
 
+    public function test_plus_nao_e_oferecido_no_cadastro(): void
+    {
+        $this->get('/cadastro?plano=plus')
+            ->assertOk()
+            ->assertDontSee('value="plus"', false)
+            ->assertSee('value="premium"', false);
+
+        $this->post('/cadastro', $this->dados(['plano' => 'plus']))
+            ->assertSessionHasErrors('plano');
+        $this->assertGuest();
+    }
+
     public function test_login_e_logout(): void
     {
         $user = $this->usuario('basic');

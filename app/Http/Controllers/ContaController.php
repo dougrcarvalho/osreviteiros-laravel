@@ -38,8 +38,8 @@ class ContaController extends Controller
         $atual = $user->plano;
 
         // Upgrade = planos pagos acima do atual (o Plus foi descontinuado e não é oferecido)
-        $upgrades = $planos->pagos()
-            ->reject(fn (Plano $p) => $p->slug === Plano::PLUS)
+        $upgrades = $planos->oferecidos()
+            ->filter(fn (Plano $p) => $p->pago)
             ->filter(fn (Plano $p) => $p->ordem > ($atual?->ordem ?? 0))
             ->map(fn (Plano $p) => [
                 'plano'    => $p,
