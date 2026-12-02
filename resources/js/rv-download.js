@@ -39,6 +39,7 @@ export default () => {
 
             const { url } = await resposta.json();
 
+            console.log('BAIXAR-FAMILIA');
             console.log(url);
 
             if (window.revitApi) {
