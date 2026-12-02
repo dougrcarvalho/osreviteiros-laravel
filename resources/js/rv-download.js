@@ -7,6 +7,23 @@
  * Em ambos os casos a URL vai para o console.
  * Sem JS, o form continua funcionando (POST normal com redirect).
  */
+// O plugin do Revit identifica o tipo pelo "source" da mensagem do console (URL do script
+// que chamou console.log). Um script avaliado com //# sourceURL faz o source ser esse nome.
+const ORIGEM = {
+    familia: 'acessar-familias-revit-bim',
+    textura: 'acessar-texturas-revit-bim',
+    projeto: 'acessar-projetos-prontos-revit-bim',
+};
+
+function logComOrigem(tipo, ...mensagens) {
+    const origem = ORIGEM[tipo] ?? ORIGEM.familia;
+    try {
+        new Function('m', `m.forEach(x => console.log(x));\n//# sourceURL=${origem}`)(mensagens);
+    } catch {
+        mensagens.forEach((m) => console.log(m)); // CSP sem unsafe-eval
+    }
+}
+
 export default () => {
     document.addEventListener('submit', async (e) => {
         const form = e.target.closest?.('form[data-rv-download]');
@@ -39,8 +56,7 @@ export default () => {
 
             const { url } = await resposta.json();
 
-            console.log('BAIXAR-FAMILIA');
-            console.log(url);
+            logComOrigem(form.dataset.tipo, 'BAIXAR-FAMILIA', url);
 
             if (window.revitApi) {
                 window.revitApi.DownloadAndLoadFamily(url);

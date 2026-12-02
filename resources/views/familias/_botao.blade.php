@@ -19,7 +19,7 @@
         @break
 
     @default
-        <form method="POST" action="{{ route('familias.download', $familia) }}" data-rv-download>
+        <form method="POST" action="{{ route('familias.download', $familia) }}" data-rv-download data-tipo="{{ $familia->tipo->value }}">
             @csrf
             <button type="submit" class="rv-btn rv-btn--baixar">
                 <i class="ti ti-download"></i>
