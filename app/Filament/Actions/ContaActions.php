@@ -2,6 +2,7 @@
 
 namespace App\Filament\Actions;
 
+use App\Enums\Funcao;
 use App\Enums\OrigemPlano;
 use App\Models\Plano;
 use App\Models\User;
@@ -63,6 +64,22 @@ class ContaActions
                 Notification::make()->title("Plano alterado em {$total} conta(s)")->success()->send();
             })
             ->deselectRecordsAfterCompletion();
+    }
+
+    public static function promoverFuncionario(): Action
+    {
+        return Action::make('promoverFuncionario')
+            ->label('Promover a funcionário')
+            ->icon('heroicon-m-identification')
+            ->visible(fn (User $record) => auth()->user()->isAdministrador() && ! $record->isFuncionario())
+            ->modalDescription('A conta passa a ser de funcionário (sai da lista de usuários e entra em Funcionários), mantendo e-mail e senha.')
+            ->schema([
+                Select::make('funcao')->label('Perfil')->options(Funcao::class)->default(Funcao::Editor)->required(),
+            ])
+            ->action(function (User $record, array $data) {
+                $record->update(['funcao' => $data['funcao']]);
+                Notification::make()->title('Usuário promovido a funcionário')->success()->send();
+            });
     }
 
     public static function bloquear(): Action

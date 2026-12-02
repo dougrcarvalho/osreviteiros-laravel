@@ -16,6 +16,16 @@ class ManageFuncionarios extends ManageRecords
         return [
             CreateAction::make()
                 ->label('Novo funcionário')
+                ->using(function (array $data) {
+                    // E-mail de um usuário existente: promove em vez de criar
+                    if ($cliente = FuncionarioResource::clienteComEmail($data['email'])) {
+                        $cliente->update($data);
+
+                        return $cliente;
+                    }
+
+                    return FuncionarioResource::getModel()::create($data);
+                })
                 ->mutateDataUsing(fn (array $data) => $data + ['plano_id' => Plano::where('slug', Plano::GRATIS)->value('id')]),
         ];
     }

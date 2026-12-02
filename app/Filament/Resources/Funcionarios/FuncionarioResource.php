@@ -14,12 +14,14 @@ use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rules\Unique;
 use UnitEnum;
 
 class FuncionarioResource extends Resource
@@ -50,11 +52,18 @@ class FuncionarioResource extends Resource
         return parent::getEloquentQuery()->funcionarios();
     }
 
+    public static function clienteComEmail(?string $email): ?User
+    {
+        return filled($email) ? User::clientes()->where('email', $email)->first() : null;
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
             TextInput::make('name')->label('Nome')->required()->maxLength(255),
-            TextInput::make('email')->label('E-mail')->email()->required()->maxLength(255)->unique(ignoreRecord: true),
+            TextInput::make('email')->label('E-mail')->email()->required()->maxLength(255)->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule) => $rule->whereNotNull('funcao'))
+                ->live(onBlur: true)
+                ->helperText('Se já existir um usuário com este e-mail, ele será promovido a funcionário.'),
             Select::make('funcao')
                 ->label('Perfil')
                 ->options(Funcao::class)
@@ -68,9 +77,9 @@ class FuncionarioResource extends Resource
                 ->password()
                 ->revealable()
                 ->rule(Password::defaults())
-                ->required(fn (string $operation) => $operation === 'create')
+                ->required(fn (string $operation, Get $get) => $operation === 'create' && ! self::clienteComEmail($get('email')))
                 ->dehydrated(fn (?string $state) => filled($state))
-                ->helperText(fn (string $operation) => $operation === 'edit' ? 'Deixe em branco para manter a atual.' : null),
+                ->helperText(fn (string $operation, Get $get) => $operation === 'edit' || self::clienteComEmail($get('email')) ? 'Deixe em branco para manter a senha atual.' : null),
         ]);
     }
 

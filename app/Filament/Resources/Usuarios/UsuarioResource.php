@@ -182,6 +182,7 @@ class UsuarioResource extends Resource
                     ContaActions::alterarPlano(),
                     ContaActions::enviarLinkSenha(),
                     ContaActions::definirSenha(),
+                    ContaActions::promoverFuncionario(),
                     ContaActions::bloquear(),
                     ContaActions::desbloquear(),
                     DeleteAction::make()->visible(fn () => auth()->user()->isAdministrador()),
