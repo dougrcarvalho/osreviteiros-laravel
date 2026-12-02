@@ -7,6 +7,7 @@ import rvInfinito from './rv-infinito';
 import rvPaginacao, { rvAnteriores } from './rv-paginacao';
 import rvFavorito from './rv-favorito';
 import rvTooltip from './rv-tooltip';
+import rvDownload from './rv-download';
 
 Alpine.data('rvInfinito', rvInfinito);
 Alpine.data('rvTooltip', rvTooltip);
@@ -15,5 +16,6 @@ Alpine.data('rvPaginacao', rvPaginacao);
 Alpine.data('rvAnteriores', rvAnteriores);
 
 rvHistorico(Livewire);
+rvDownload();
 
 Livewire.start();
