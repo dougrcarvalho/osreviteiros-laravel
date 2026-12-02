@@ -1,4 +1,9 @@
 @props(['title' => null, 'description' => null, 'canonical' => null])
+@php
+    // Logado nas bibliotecas (famílias/texturas/projetos): barra lateral compacta no lugar do header (plugin do Revit).
+    $lateral = auth()->check() && request()->routeIs(...collect(\App\Enums\TipoItem::cases())->map(fn ($t) => $t->chaveRota().'.*')->all());
+    $iconesNav = [\App\Enums\TipoItem::Familia->value => 'ti-box', \App\Enums\TipoItem::Textura->value => 'ti-texture', \App\Enums\TipoItem::Projeto->value => 'ti-building'];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ \App\Support\Idiomas::htmlLang() }}">
 <head>
@@ -23,7 +28,26 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col {{ $lateral ? 'rv-com-lateral' : '' }}">
+    @if ($lateral)
+    <aside class="rv-lateral">
+        <a href="{{ route('familias.index') }}" class="rv-lateral__logo" aria-label="{{ __('Os Reviteiros — início') }}" title="Os Reviteiros">
+            <img src="{{ asset('images/logo.png') }}" alt="Os Reviteiros">
+        </a>
+        <nav class="rv-lateral__nav">
+            @foreach (\App\Enums\TipoItem::cases() as $tipoNav)
+                <a href="{{ route($tipoNav->rotaIndex()) }}" title="{{ $tipoNav->getLabel() }}" aria-label="{{ $tipoNav->getLabel() }}"
+                   class="rv-lateral__link {{ request()->routeIs($tipoNav->chaveRota().'.*') ? 'rv-lateral__link--ativo' : '' }}"><i class="ti {{ $iconesNav[$tipoNav->value] ?? 'ti-box' }}"></i></a>
+            @endforeach
+            <a href="{{ route('favoritos.index') }}" title="{{ __('Favoritos') }}" aria-label="{{ __('Favoritos') }}"
+               class="rv-lateral__link {{ request()->routeIs('favoritos.*') ? 'rv-lateral__link--ativo' : '' }}"><i class="ti ti-heart"></i></a>
+        </nav>
+        <form method="POST" action="{{ route('logout') }}" class="rv-lateral__sair">
+            @csrf
+            <button type="submit" class="rv-lateral__link" title="{{ __('Sair') }}" aria-label="{{ __('Sair') }}"><i class="ti ti-logout"></i></button>
+        </form>
+    </aside>
+    @else
     <header class="rv-header">
         <div class="rv-container rv-header__inner">
             <a href="{{ route('familias.index') }}" aria-label="{{ __('Os Reviteiros — início') }}">
@@ -71,7 +95,9 @@
             </nav>
         </div>
     </header>
+    @endif
 
+    <div class="rv-corpo">
     <main class="flex-1">
         {{ $slot }}
     </main>
@@ -79,6 +105,7 @@
     <footer class="rv-footer">
         <div class="rv-container">© {{ date('Y') }} Os Reviteiros — {{ __('Todos os direitos reservados') }}</div>
     </footer>
+    </div>
 
     <x-popup-planos />
 

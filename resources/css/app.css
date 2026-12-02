@@ -727,6 +727,23 @@ body {
 .rv-marca-hero__logo { width: 96px; height: 96px; object-fit: contain; flex-shrink: 0; }
 .rv-marca-hero h1 { color: var(--rv-azul-escuro); font-size: var(--rv-text-2xl); font-weight: var(--rv-font-bold); }
 
+/* ─── Barra lateral (logado nas bibliotecas; plugin do Revit) ─ */
+.rv-corpo { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.rv-com-lateral { flex-direction: row !important; }
+.rv-lateral {
+    position: sticky; top: 0; height: 100vh; flex: none; width: 56px; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; gap: var(--rv-space-3);
+    padding: var(--rv-space-3) 0; background: #fff; border-right: 1px solid var(--color-rv-line);
+}
+.rv-lateral__logo img { width: 36px; height: 36px; object-fit: contain; display: block; }
+.rv-lateral__nav { display: flex; flex-direction: column; gap: var(--rv-space-1); align-items: center; flex: 1; margin-top: var(--rv-space-2); }
+.rv-lateral__link {
+    display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+    border-radius: 10px; color: var(--color-rv-body); font-size: 22px; background: none; border: 0; cursor: pointer; text-decoration: none;
+}
+.rv-lateral__link:hover { background: var(--rv-cinza-hover); color: var(--color-rv-accent); }
+.rv-lateral__link--ativo { background: var(--rv-cinza-hover); color: var(--color-rv-accent); }
+
 /* ─── Footer ──────────────────────────────────────────────── */
 .rv-footer {
     background: var(--rv-azul-escuro);
