@@ -36,7 +36,7 @@ return [
 
         'plugin_url' => env('REVITEIROS_PLUGIN_URL', '#'),
         'whatsapp_url' => env('REVITEIROS_WHATSAPP_URL', '#'),
-        'cnpj' => '[Nº]',
+        'cnpj' => 'CNPJ: 41.516.580/0001-51',
         'og_image' => null, // URL absoluta 1200×630; sem valor usa o logo
 
         // Vídeo do plugin: mp4/webm (+ poster) OU id do YouTube (carregado só no clique)

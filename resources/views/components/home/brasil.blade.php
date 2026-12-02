@@ -12,9 +12,9 @@
 <section class="bg-rv-alt border-y border-rv-line" aria-labelledby="titulo-brasil">
     <div class="mx-auto max-w-rv px-4 md:px-6 py-12 md:py-16 lg:py-24 flex flex-col lg:flex-row gap-4 md:gap-6 lg:gap-14 lg:items-start">
         <div class="flex flex-col gap-4 lg:gap-[18px] lg:flex-[1_1_0] lg:min-w-0">
-            <p class="text-xs lg:text-sm font-bold tracking-[0.06em] uppercase text-rv-accent">{{ __('Feito para o Brasil') }}</p>
-            <h2 id="titulo-brasil" class="text-[27px] md:text-[34px] lg:text-[40px] leading-[1.12] lg:leading-[1.1] tracking-[-0.02em] font-bold text-balance">{{ __('Biblioteca gringa não aprova projeto na prefeitura.') }}</h2>
-            <p class="hidden lg:block text-lg leading-[1.6] text-rv-ink-2">{{ __('Projetos prontos dentro das normas de prefeitura e financiamento, produtos de fabricantes nacionais e internacionais e dimensionamento hidrossanitário pensado para a realidade brasileira.') }}</p>
+            <p class="text-xs lg:text-sm font-bold tracking-[0.06em] uppercase text-rv-accent">{{ __('Feito para o mundo') }}</p>
+            <h2 id="titulo-brasil" class="text-[27px] md:text-[34px] lg:text-[40px] leading-[1.12] lg:leading-[1.1] tracking-[-0.02em] font-bold text-balance">{{ __('Crie Projetos Com mais Agilidade. Se não tem a família que precisa, a equipe desenvolve.') }}</h2>
+            <p class="hidden lg:block text-lg leading-[1.6] text-rv-ink-2">{{ __('FAMÍLIAS-TEXTURAS-PROJETOS PRONTOS-CURSOS. Tudo em um só lugar!') }}</p>
             <a href="#planos" class="hidden lg:inline-flex self-start mt-1.5 px-[22px] py-3.5 rounded-rv-btn bg-rv-accent hover:bg-rv-accent-hover text-white font-semibold text-base">{{ __('Ver o que vem no Premium') }}</a>
         </div>
 
