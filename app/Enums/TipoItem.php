@@ -63,10 +63,16 @@ enum TipoItem: string implements HasColor, HasIcon, HasLabel
     public function segmento(): string
     {
         return match ($this) {
-            self::Familia => 'familias-revit',
+            self::Familia => 'acessar-familias-revit-bim',
             self::Textura => 'texturas-revit-bim',
             self::Projeto => 'projetos-prontos-revit-bim',
         };
+    }
+
+    /** URL do WordPress que continua válida e redireciona 301 para segmento() (só difere nas famílias) */
+    public function segmentoLegado(): ?string
+    {
+        return $this === self::Familia ? 'familias-revit' : null;
     }
 
     /** URL usada antes (/familias…): redireciona 301 para segmento() */

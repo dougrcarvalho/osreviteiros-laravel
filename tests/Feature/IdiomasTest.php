@@ -35,7 +35,7 @@ class IdiomasTest extends TestCase
         $this->get($this->base('/en'))->assertOk()
             ->assertSee('<html lang="en">', false)
             ->assertSee('Download the free plugin')
-            ->assertSee('href="'.$this->base('/en/familias-revit').'"', false)
+            ->assertSee('href="'.$this->base('/en/acessar-familias-revit-bim').'"', false)
             ->assertDontSee('Baixar plugin grátis');
 
         $this->get($this->base('/fr'))->assertOk()->assertSee('<html lang="fr">', false)->assertSee('Télécharger le plugin gratuit');
@@ -44,24 +44,24 @@ class IdiomasTest extends TestCase
 
     public function test_hreflang_e_canonical_por_idioma(): void
     {
-        $this->get($this->base('/fr/familias-revit'))
+        $this->get($this->base('/fr/acessar-familias-revit-bim'))
             ->assertOk()
-            ->assertSee('<link rel="canonical" href="'.$this->base('/fr/familias-revit').'">', false)
-            ->assertSee('hreflang="pt-BR" href="'.$this->base('/familias-revit').'"', false)
-            ->assertSee('hreflang="en" href="'.$this->base('/en/familias-revit').'"', false)
-            ->assertSee('hreflang="x-default" href="'.$this->base('/familias-revit').'"', false);
+            ->assertSee('<link rel="canonical" href="'.$this->base('/fr/acessar-familias-revit-bim').'">', false)
+            ->assertSee('hreflang="pt-BR" href="'.$this->base('/acessar-familias-revit-bim').'"', false)
+            ->assertSee('hreflang="en" href="'.$this->base('/en/acessar-familias-revit-bim').'"', false)
+            ->assertSee('hreflang="x-default" href="'.$this->base('/acessar-familias-revit-bim').'"', false);
     }
 
     public function test_paginacao_seo_mantem_o_prefixo_e_a_barra_final(): void
     {
         Familia::factory()->count(60)->create(['tipo' => 'familia']);
 
-        $this->get($this->base('/en/familias-revit/page/2/'))
+        $this->get($this->base('/en/acessar-familias-revit-bim/page/2/'))
             ->assertOk()
-            ->assertSee('<link rel="canonical" href="'.$this->base('/en/familias-revit/page/2/').'">', false)
-            ->assertSee('hreflang="es" href="'.$this->base('/es/familias-revit/page/2/').'"', false);
+            ->assertSee('<link rel="canonical" href="'.$this->base('/en/acessar-familias-revit-bim/page/2/').'">', false)
+            ->assertSee('hreflang="es" href="'.$this->base('/es/acessar-familias-revit-bim/page/2/').'"', false);
 
-        $this->get($this->base('/en/familias-revit/page/1/'))->assertRedirect($this->base('/en/familias-revit'));
+        $this->get($this->base('/en/acessar-familias-revit-bim/page/1/'))->assertRedirect($this->base('/en/acessar-familias-revit-bim'));
     }
 
     public function test_idioma_nao_vaza_entre_requisicoes(): void

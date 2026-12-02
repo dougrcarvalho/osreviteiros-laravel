@@ -34,51 +34,58 @@ class PaginacaoSeoTest extends TestCase
 
     public function test_urls_das_bibliotecas(): void
     {
-        $this->get('/familias-revit')->assertOk()->assertSee('Familia 100');
+        $this->get('/acessar-familias-revit-bim')->assertOk()->assertSee('Familia 100');
         $this->get('/texturas-revit-bim')->assertOk()->assertDontSee('Familia 100');
         $this->get('/projetos-prontos-revit-bim')->assertOk()->assertDontSee('Familia 100');
-        $this->get('/familias-revit/familia-1')->assertOk()->assertSee('Familia 001');
+        $this->get('/acessar-familias-revit-bim/familia-1')->assertOk()->assertSee('Familia 001');
 
-        $this->assertSame($this->u('/familias-revit/familia-1'), Familia::where('slug', 'familia-1')->first()->urlPublica());
+        $this->assertSame($this->u('/acessar-familias-revit-bim/familia-1'), Familia::where('slug', 'familia-1')->first()->urlPublica());
     }
 
     public function test_urls_antigas_redirecionam_301(): void
     {
-        $this->get('/familias?cat=x')->assertRedirect('/familias-revit?cat=x')->assertStatus(301);
-        $this->get('/familias/familia-1')->assertRedirect('/familias-revit/familia-1')->assertStatus(301);
+        $this->get('/familias?cat=x')->assertRedirect('/acessar-familias-revit-bim?cat=x')->assertStatus(301);
+        $this->get('/familias/familia-1')->assertRedirect('/acessar-familias-revit-bim/familia-1')->assertStatus(301);
         $this->get('/texturas')->assertRedirect('/texturas-revit-bim')->assertStatus(301);
         $this->get('/projetos')->assertRedirect('/projetos-prontos-revit-bim')->assertStatus(301);
     }
 
+    public function test_url_legada_familias_revit_redireciona_301(): void
+    {
+        $this->get('/familias-revit?cat=x')->assertRedirect('/acessar-familias-revit-bim?cat=x')->assertStatus(301);
+        $this->get('/familias-revit/page/2/?cat=x')->assertHeader('Location', $this->u('/acessar-familias-revit-bim/page/2/?cat=x'))->assertStatus(301);
+        $this->get('/familias-revit/familia-1')->assertRedirect('/acessar-familias-revit-bim/familia-1')->assertStatus(301);
+    }
+
     public function test_cada_pagina_tem_url_e_conteudo_proprios(): void
     {
-        $this->get('/familias-revit/page/2/')
+        $this->get('/acessar-familias-revit-bim/page/2/')
             ->assertOk()
             ->assertSee('Familia 052')->assertSee('Familia 005')   // itens 49–96
             ->assertDontSee('Familia 100')->assertDontSee('Familia 004')
             ->assertSee('<title>Biblioteca de Famílias Revit BIM – Página 2 | Os Reviteiros</title>', false)
-            ->assertSee('<link rel="canonical" href="'.$this->u('/familias-revit/page/2/').'">', false)
-            ->assertSee('<link rel="prev" href="'.$this->u('/familias-revit').'">', false)
-            ->assertSee('<link rel="next" href="'.$this->u('/familias-revit/page/3/').'">', false)
-            ->assertSee('data-pagina-inicio="2" data-url="'.$this->u('/familias-revit/page/2/').'"', false)
+            ->assertSee('<link rel="canonical" href="'.$this->u('/acessar-familias-revit-bim/page/2/').'">', false)
+            ->assertSee('<link rel="prev" href="'.$this->u('/acessar-familias-revit-bim').'">', false)
+            ->assertSee('<link rel="next" href="'.$this->u('/acessar-familias-revit-bim/page/3/').'">', false)
+            ->assertSee('data-pagina-inicio="2" data-url="'.$this->u('/acessar-familias-revit-bim/page/2/').'"', false)
             ->assertSee('Carregar resultados anteriores');
 
-        $this->get('/familias-revit/page/3/')
+        $this->get('/acessar-familias-revit-bim/page/3/')
             ->assertOk()
             ->assertSee('Familia 004')->assertSee('Familia 001')
             ->assertDontSee('<link rel="next"', false);
 
-        $this->get('/familias-revit')
-            ->assertSee('<link rel="canonical" href="'.$this->u('/familias-revit').'">', false)
+        $this->get('/acessar-familias-revit-bim')
+            ->assertSee('<link rel="canonical" href="'.$this->u('/acessar-familias-revit-bim').'">', false)
             ->assertDontSee('<link rel="prev"', false)
-            ->assertSee('<link rel="next" href="'.$this->u('/familias-revit/page/2/').'">', false);
+            ->assertSee('<link rel="next" href="'.$this->u('/acessar-familias-revit-bim/page/2/').'">', false);
     }
 
     public function test_pagina_1_redireciona_e_pagina_inexistente_da_404(): void
     {
-        $this->get('/familias-revit/page/1/')->assertRedirect('/familias-revit')->assertStatus(301);
-        $this->get('/familias-revit/page/1/?cat=x')->assertRedirect('/familias-revit?cat=x');
-        $this->get('/familias-revit/page/4/')->assertNotFound();
+        $this->get('/acessar-familias-revit-bim/page/1/')->assertRedirect('/acessar-familias-revit-bim')->assertStatus(301);
+        $this->get('/acessar-familias-revit-bim/page/1/?cat=x')->assertRedirect('/acessar-familias-revit-bim?cat=x');
+        $this->get('/acessar-familias-revit-bim/page/4/')->assertNotFound();
         $this->get('/texturas-revit-bim/page/2/')->assertNotFound();
     }
 
@@ -89,22 +96,22 @@ class PaginacaoSeoTest extends TestCase
             $familia->categorias()->attach($auto);
         }
 
-        $this->get('/familias-revit/page/2/?cat=automoveis')
+        $this->get('/acessar-familias-revit-bim/page/2/?cat=automoveis')
             ->assertOk()
-            ->assertSee('<link rel="canonical" href="'.$this->u('/familias-revit/page/2/?cat=automoveis').'">', false)
-            ->assertSee('<link rel="prev" href="'.$this->u('/familias-revit?cat=automoveis').'">', false);
+            ->assertSee('<link rel="canonical" href="'.$this->u('/acessar-familias-revit-bim/page/2/?cat=automoveis').'">', false)
+            ->assertSee('<link rel="prev" href="'.$this->u('/acessar-familias-revit-bim?cat=automoveis').'">', false);
 
-        $this->get('/familias-revit/page/3/?cat=automoveis')->assertNotFound();
+        $this->get('/acessar-familias-revit-bim/page/3/?cat=automoveis')->assertNotFound();
     }
 
     public function test_infinite_scroll_marca_a_url_de_cada_pagina(): void
     {
         Livewire::test(FamiliaGrid::class, ['biblioteca' => 'familia', 'query' => []])
-            ->assertSee('data-pagina-inicio="1" data-url="'.$this->u('/familias-revit').'"', false)
+            ->assertSee('data-pagina-inicio="1" data-url="'.$this->u('/acessar-familias-revit-bim').'"', false)
             ->call('carregarMais')
-            ->assertSee('data-pagina-inicio="2" data-url="'.$this->u('/familias-revit/page/2/').'"', false)
+            ->assertSee('data-pagina-inicio="2" data-url="'.$this->u('/acessar-familias-revit-bim/page/2/').'"', false)
             ->call('carregarMais')
-            ->assertSee('data-pagina-inicio="3" data-url="'.$this->u('/familias-revit/page/3/').'"', false)
+            ->assertSee('data-pagina-inicio="3" data-url="'.$this->u('/acessar-familias-revit-bim/page/3/').'"', false)
             ->assertSee('Familia 001')
             ->call('carregarMais')                 // além da última: não muda
             ->assertSet('paginaFinal', 3);
@@ -129,7 +136,7 @@ class PaginacaoSeoTest extends TestCase
         Livewire::test(FamiliaGrid::class, ['biblioteca' => 'familia', 'query' => [], 'pagina' => 2])
             ->call('alternarRecurso', 'gratis')
             ->assertSet('paginaInicial', 1)
-            ->assertDispatched('rv-url', url: $this->u('/familias-revit?recurso=gratis'), push: true);
+            ->assertDispatched('rv-url', url: $this->u('/acessar-familias-revit-bim?recurso=gratis'), push: true);
     }
 
     public function test_voltar_do_navegador_restaura_a_pagina(): void

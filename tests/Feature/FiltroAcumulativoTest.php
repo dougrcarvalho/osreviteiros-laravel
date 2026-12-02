@@ -99,7 +99,7 @@ class FiltroAcumulativoTest extends TestCase
             ->call('alternarRecurso', 'invalido')->assertSet('recursos', ['premium'])
             ->set('novaIncluir', 'natal')->call('adicionarPalavra', 'incluir')->assertSet('incluir', ['natal'])
             ->set('novaExcluir', 'arvore')->call('adicionarPalavra', 'excluir')->assertSet('excluir', ['arvore'])
-            ->assertDispatched('rv-url', url: url('/familias-revit?recurso=premium&incluir=natal&excluir=arvore'), push: true)
+            ->assertDispatched('rv-url', url: url('/acessar-familias-revit-bim?recurso=premium&incluir=natal&excluir=arvore'), push: true)
             ->call('removerPalavra', 'incluir', 'natal')->assertSet('incluir', [])
             ->call('limpar')->assertSet('recursos', [])->assertSet('excluir', []);
     }
@@ -129,7 +129,7 @@ class FiltroAcumulativoTest extends TestCase
         Livewire::test(FamiliaGrid::class, ['biblioteca' => 'familia', 'query' => []])
             ->call('alternarMarca', 'honda')->assertSet('filtros', ['marca' => 'honda'])
             ->call('alternarMarca', 'toyota')->assertSet('filtros', ['marca' => 'honda,toyota'])
-            ->assertDispatched('rv-url', url: url('/familias-revit?marca=honda%2Ctoyota'), push: true)
+            ->assertDispatched('rv-url', url: url('/acessar-familias-revit-bim?marca=honda%2Ctoyota'), push: true)
             ->call('alternarMarca', 'honda')->assertSet('filtros', ['marca' => 'toyota'])
             ->call('alternarMarca', 'toyota')->assertSet('filtros', []);
 
@@ -183,11 +183,11 @@ class FiltroAcumulativoTest extends TestCase
     {
         Livewire::test(FamiliaGrid::class, ['biblioteca' => 'familia', 'query' => []])
             ->call('selecionar', 'cat', 'automoveis')
-            ->assertDispatched('rv-url', url: url('/familias-revit?cat=automoveis'), push: true)
+            ->assertDispatched('rv-url', url: url('/acessar-familias-revit-bim?cat=automoveis'), push: true)
             ->call('alternarRecurso', 'gratis')
-            ->assertDispatched('rv-url', url: url('/familias-revit?cat=automoveis&recurso=gratis'), push: true)
+            ->assertDispatched('rv-url', url: url('/acessar-familias-revit-bim?cat=automoveis&recurso=gratis'), push: true)
             ->set('busca', 'rav')
-            ->assertDispatched('rv-url', url: url('/familias-revit?cat=automoveis&recurso=gratis&busca=rav'), push: false);
+            ->assertDispatched('rv-url', url: url('/acessar-familias-revit-bim?cat=automoveis&recurso=gratis&busca=rav'), push: false);
     }
 
     public function test_grid_restaura_filtros_da_url_no_voltar_do_navegador(): void
@@ -228,7 +228,7 @@ class FiltroAcumulativoTest extends TestCase
 
     public function test_paginas_das_bibliotecas_e_do_fabricante(): void
     {
-        $this->get('/familias-revit?cat=automoveis')->assertOk()->assertSee('RAV4');
+        $this->get('/acessar-familias-revit-bim?cat=automoveis')->assertOk()->assertSee('RAV4');
         $this->get('/texturas-revit-bim')->assertOk()->assertSee('Piso Madeira')->assertDontSee('RAV4');
         $this->get('/projetos-prontos-revit-bim')->assertOk()->assertDontSee('RAV4');
         $this->get(route('fabricantes.show', 'toyota'))->assertOk()->assertSee('RAV4')->assertDontSee('Aeron');
@@ -237,8 +237,8 @@ class FiltroAcumulativoTest extends TestCase
 
     public function test_item_aberto_na_biblioteca_errada_redireciona(): void
     {
-        $this->get('/familias-revit/piso-madeira')->assertRedirect('/texturas-revit-bim/piso-madeira');
+        $this->get('/acessar-familias-revit-bim/piso-madeira')->assertRedirect('/texturas-revit-bim/piso-madeira');
         $this->get('/texturas-revit-bim/piso-madeira')->assertOk();
-        $this->get('/projetos-prontos-revit-bim/rav4')->assertRedirect('/familias-revit/rav4');
+        $this->get('/projetos-prontos-revit-bim/rav4')->assertRedirect('/acessar-familias-revit-bim/rav4');
     }
 }

@@ -75,9 +75,9 @@ class CadastroTest extends TestCase
         $familia = $this->familia('Mesa Teste');
 
         $this->get('/')->assertOk();
-        $this->get('/familias-revit')->assertOk()->assertSee('Mesa Teste');
+        $this->get('/acessar-familias-revit-bim')->assertOk()->assertSee('Mesa Teste');
         $this->get($familia->urlPublica())->assertOk()->assertSee('og:title', false);
-        $this->get('/familias/mesa-teste')->assertRedirect('/familias-revit/mesa-teste'); // URL anterior
+        $this->get('/familias/mesa-teste')->assertRedirect('/acessar-familias-revit-bim/mesa-teste'); // URL anterior
         $this->get('/cadastro?plano=basic')->assertOk();
         $this->get('/login')->assertOk();
     }

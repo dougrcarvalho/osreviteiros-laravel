@@ -9,6 +9,7 @@ use App\Http\Controllers\FamiliaController;
 use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasswordResetController;
+use App\Models\Familia;
 use App\Support\UrlListagem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,21 @@ foreach (TipoItem::cases() as $tipo) {
         UrlListagem::pagina(route($tipo->rotaIndex()), 1, $request->query()), 301
     ));
     Route::get("/{$antigo}/{slug}", fn (string $slug) => redirect()->to(route($tipo->rotaShow(), $slug), 301));
+
+    // URL anterior da biblioteca (/familias-revit → /acessar-familias-revit-bim), mantendo query, página e item
+    if ($legado = $tipo->segmentoLegado()) {
+        Route::get("/{$legado}", fn (Request $request) => redirect()->to(
+            UrlListagem::pagina(route($tipo->rotaIndex()), 1, $request->query()), 301
+        ));
+        Route::get("/{$legado}/page/{pagina}", fn (Request $request, int $pagina) => redirect()->to(
+            UrlListagem::pagina(route($tipo->rotaIndex()), $pagina, $request->query()), 301
+        ))->whereNumber('pagina');
+        Route::get("/{$legado}/{slug}", function (string $slug) {
+            $item = Familia::where('slug', $slug)->firstOrFail();
+
+            return redirect()->to($item->urlPublica(), 301);
+        });
+    }
 }
 
 // Favoritos (só logado): página própria + botão de coração

@@ -2,7 +2,7 @@
  * Paginação SEO durante o infinite scroll.
  *
  * O primeiro card de cada página traz data-pagina-inicio + data-url
- * (/familias-revit/page/3/?…). Conforme o usuário rola, a URL passa a ser
+ * (/acessar-familias-revit-bim/page/3/?…). Conforme o usuário rola, a URL passa a ser
  * a da página que ocupa a parte de cima da tela — com replaceState, sem
  * recarregar e sem criar entradas no histórico.
  */

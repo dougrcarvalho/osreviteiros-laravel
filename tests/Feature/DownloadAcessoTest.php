@@ -108,7 +108,7 @@ class DownloadAcessoTest extends TestCase
     public function test_html_nunca_contem_link_download(): void
     {
         $this->actingAs($this->usuario('premium'))
-            ->get('/familias-revit')
+            ->get('/acessar-familias-revit-bim')
             ->assertOk()
             ->assertDontSee('dl.test', false);
 

@@ -76,7 +76,7 @@ class UsuarioAdminTest extends TestCase
         $this->assertSame('Compartilhamento de conta', $this->aluno->bloqueio_motivo);
 
         // Sessão aberta é encerrada
-        $this->actingAs($this->aluno)->get('/familias-revit')->assertRedirect(route('login'));
+        $this->actingAs($this->aluno)->get('/acessar-familias-revit-bim')->assertRedirect(route('login'));
 
         // Novo login é recusado
         auth()->logout();
