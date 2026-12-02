@@ -1,9 +1,15 @@
 # Copiar para /root/web/edge/sites/osreviteiros.caddy
-osreviteiros.zivit.com.br {
+# Domínio principal (DNS no Cloudflare, SSL Full/Full strict)
+osreviteiros.com.br {
 	encode zstd gzip
 	request_body {
 		max_size 520MB
 	}
 	# O Caddy envia X-Forwarded-*; o app confia nos proxies (bootstrap/app.php).
 	reverse_proxy osreviteiros-app:8080
+}
+
+# www e a antiga homologação → domínio principal (301, mantém caminho e query)
+www.osreviteiros.com.br, osreviteiros.zivit.com.br {
+	redir https://osreviteiros.com.br{uri} permanent
 }

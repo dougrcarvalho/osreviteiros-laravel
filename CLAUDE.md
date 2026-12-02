@@ -337,6 +337,26 @@ Demo: `admin@reviteiros.test` / `editor@reviteiros.test` (senha `password`).
 - **Auditoria** (`AuditoriaService` + trait `Auditavel`): registra só ações de **funcionários logados**; senhas nunca são gravadas. Para importações em massa use `semRegistro()`; webhooks usam `registrar(..., forcar: true)` quando fizer sentido.
 - **Downloads**: cada download vira uma linha em `downloads` + `familias.downloads_count` (métricas do dashboard).
 
+## E-mail (produção)
+
+Local: `MAIL_MAILER=log` ou Mailpit. Na VPS o envio é por SMTP do **Brevo** (relay); não usar Postfix próprio (cai no spam e a porta 25 costuma ser bloqueada). Usado na redefinição de senha e nas ações de atendimento do painel (`ContaActions`).
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_SCHEME=null
+MAIL_USERNAME=<Login SMTP do Brevo, ex.: abc123@smtp-brevo.com>
+MAIL_PASSWORD=<chave SMTP xsmtpsib-…>
+MAIL_FROM_ADDRESS="nao-responda@osreviteiros.com.br"
+MAIL_FROM_NAME="Os Reviteiros"
+```
+
+- Usuário/senha em Brevo → **SMTP & API → SMTP** (não é o e-mail da conta nem a chave de API `xkeysib-`).
+- Domínio `osreviteiros.com.br` autenticado em Brevo → Domains: TXT de verificação (Brevo code), DKIM e DMARC (`_dmarc`). SPF: **um só** registro — acrescentar `include:spf.brevo.com` ao existente. O remetente precisa ser do domínio verificado.
+- Após alterar o `.env`: `php artisan config:clear` (ou `config:cache`). Teste: `Mail::raw('Teste', fn($m) => $m->to('x@y.com')->subject('Teste'))` no tinker.
+- Plano grátis do Brevo: limite diário de envios e rodapé da marca. Fila (`QUEUE_CONNECTION=database` + `queue:work`) só se o SMTP ficar lento.
+
 ## Comandos Úteis
 
 ```bash
