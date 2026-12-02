@@ -32,6 +32,7 @@ foreach (TipoItem::cases() as $tipo) {
 
     Route::get("/{$segmento}/{familia}", [FamiliaController::class, 'show'])
         ->defaults('biblioteca', $segmento)
+        ->middleware(\App\Http\Middleware\HtmlSemCache::class)
         ->name($tipo->rotaShow());
 
     // URLs anteriores (/familias, /texturas, /projetos) → 301 mantendo a query
