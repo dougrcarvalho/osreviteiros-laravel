@@ -32,7 +32,7 @@
     @if ($lateral)
     <aside class="rv-lateral">
         <a href="{{ route('familias.index') }}" class="rv-lateral__logo" aria-label="{{ __('Os Reviteiros — início') }}" title="Os Reviteiros">
-            <img src="{{ asset('images/logo.png') }}" alt="Os Reviteiros">
+            <img src="{{ asset('images/logo/icone.svg') }}" alt="Os Reviteiros">
         </a>
         <nav class="rv-lateral__nav">
             @foreach (\App\Enums\TipoItem::cases() as $tipoNav)
