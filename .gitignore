@@ -36,3 +36,6 @@ Thumbs.db
 /reviteiros-design
 /reviteiros-design-v2
 /import
+
+# Instalador do plugin (~300 MB): enviado direto ao servidor
+/public/*.exe

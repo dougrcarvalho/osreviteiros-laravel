@@ -44,7 +44,10 @@ return [
         // Número exibido no hero, no meta description e no link "Ver as … famílias"
         'total_familias' => 5422,
 
-        'plugin_url' => env('REVITEIROS_PLUGIN_URL', '#'),
+        // Instalador do plugin (em public/). REVITEIROS_PLUGIN_URL aponta para outro endereço, se hospedado fora.
+        // Os botões sempre passam pela rota plugin.download, que conta o download.
+        'plugin_arquivo' => 'OsReviteiros_Installer_3.0.exe',
+        'plugin_url' => env('REVITEIROS_PLUGIN_URL'),
         'whatsapp_url' => env('REVITEIROS_WHATSAPP_URL', '#'),
         'cnpj' => 'CNPJ: 41.516.580/0001-51',
         'og_image' => null, // URL absoluta 1200×630; sem valor usa o logo

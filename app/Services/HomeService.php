@@ -44,7 +44,7 @@ class HomeService
             'totalFmt' => Idiomas::numero($config['total_familias']),
             'buscas' => $this->buscas($config['buscas']),
             'video' => $config['video'],
-            'pluginUrl' => $config['plugin_url'],
+            'pluginUrl' => route('plugin.download'),
             'fabricantes' => $this->fabricantes($config['fabricantes'], $banco['fabricantes']),
             'categorias' => $this->categorias($config['categorias'], $banco['categorias']),
             'populares' => $banco['populares'],

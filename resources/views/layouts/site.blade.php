@@ -39,7 +39,7 @@
 </head>
 <body>
 @php
-    $pluginUrl = config('reviteiros.home.plugin_url');
+    $pluginUrl = route('plugin.download');
     $totalFamilias = \App\Support\Idiomas::numero(config('reviteiros.home.total_familias'));
     $links = [
         [__('Famílias'), route('familias.index')],
@@ -55,7 +55,7 @@
     <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg">{{ __('Pular para o conteúdo') }}</a>
 
     <header class="sticky top-0 z-30 border-b border-rv-line bg-white/95 backdrop-blur-sm xl:static">
-        <div class="mx-auto max-w-rv px-4 md:px-6 h-[60px] xl:h-auto xl:py-[18px] flex items-center gap-1 xl:gap-x-6 xl:gap-y-4 xl:flex-nowrap">
+        <div class="mx-auto max-w-rv px-4 md:px-6 h-[60px] xl:h-auto xl:py-[18px] flex items-center gap-1 xl:gap-x-5 xl:gap-y-4 xl:flex-nowrap">
             <a href="{{ route('home') }}" class="flex flex-auto items-center min-w-0 lg:flex-none">
                 <img src="{{ asset('images/logo/logo-horizontal.svg') }}" alt="Os Reviteiros" width="200" height="28" class="h-7 w-auto">
             </a>
@@ -80,7 +80,7 @@
             </div>
 
             {{-- 1280px ou mais: menu completo --}}
-            <nav aria-label="{{ __('Principal') }}" class="hidden xl:flex flex-wrap xl:flex-nowrap gap-x-[22px] gap-y-1.5 text-[15px] font-medium flex-auto xl:min-w-0">
+            <nav aria-label="{{ __('Principal') }}" class="hidden xl:flex flex-wrap xl:flex-nowrap gap-x-4 gap-y-1.5 text-sm font-medium flex-auto xl:min-w-0">
                 @foreach ($links as [$nome, $url])
                     <a href="{{ $url }}" class="rv-alvo whitespace-nowrap text-rv-body hover:text-rv-accent">{{ $nome }}</a>
                 @endforeach
@@ -91,12 +91,12 @@
                 @auth
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="px-4 py-[11px] text-[15px] font-semibold text-rv-ink hover:text-rv-accent cursor-pointer">{{ __('Sair') }}</button>
+                        <button type="submit" class="whitespace-nowrap px-2 py-[11px] text-[15px] font-semibold text-rv-ink hover:text-rv-accent cursor-pointer">{{ __('Sair') }}</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="px-4 py-[11px] text-[15px] font-semibold text-rv-ink hover:text-rv-accent">{{ __('Entrar') }}</a>
+                    <a href="{{ route('login') }}" class="whitespace-nowrap px-2 py-[11px] text-[15px] font-semibold text-rv-ink hover:text-rv-accent">{{ __('Entrar') }}</a>
                 @endauth
-                <a href="{{ $pluginUrl }}" class="px-[18px] py-[11px] rounded-rv-btn bg-rv-accent hover:bg-rv-accent-hover text-white text-[15px] font-semibold">{{ __('Baixar plugin grátis') }}</a>
+                <a href="{{ $pluginUrl }}" class="whitespace-nowrap px-[18px] py-[11px] rounded-rv-btn bg-rv-accent hover:bg-rv-accent-hover text-white text-[15px] font-semibold">{{ __('Baixar plugin') }}</a>
             </div>
         </div>
     </header>

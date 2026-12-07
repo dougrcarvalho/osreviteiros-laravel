@@ -9,6 +9,7 @@ use App\Http\Controllers\FamiliaController;
 use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\PluginController;
 use App\Models\Familia;
 use App\Support\UrlListagem;
 use Illuminate\Http\Request;
@@ -75,6 +76,11 @@ Route::middleware('auth')->prefix('minha-conta')->group(function () {
     Route::delete('/plano/cancelamento', [ContaController::class, 'desfazerCancelamento'])->name('conta.cancelamento.desfazer');
     Route::get('/historico', [ContaController::class, 'historico'])->name('conta.historico');
 });
+
+// Instalador do plugin do Revit (público; conta o download)
+Route::get('/plugin/download', [PluginController::class, 'download'])
+    ->middleware('throttle:20,1')
+    ->name('plugin.download');
 
 // Download (qualquer tipo de item; devolve o arquivo/link só se o plano permitir)
 Route::post('/familias/{familia:id}/download', [DownloadController::class, 'download'])

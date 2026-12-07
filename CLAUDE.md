@@ -319,6 +319,10 @@ Usuário logado favorita famílias, texturas e projetos pelo coração (`<x-favo
 - **Upgrade** = botão para o checkout do plano (`CadastroService::checkoutUrl`, Hotmart); o plano só muda quando o pagamento confirma (webhook) ou a equipe altera. Planos oferecidos: pagos acima do atual, sem o Plus.
 - **Cancelamento**: a cobrança é no gateway, então o site só **registra o pedido** (`solicitacoes_cancelamento`, `CancelamentoService`; grava na Auditoria com `forcar: true`, evento `cancelamento_solicitado`). O plano **não muda** na hora: a equipe cancela no gateway e aplica o Grátis (`AssinaturaService::alterarPlano`), que dá o pedido como atendido. O assinante pode desistir enquanto estiver pendente.
 
+## Instalador do plugin
+
+Os botões "Baixar plugin" apontam para `GET /plugin/download` (`PluginController`), que grava em `plugin_downloads` e redireciona para `public/OsReviteiros_Installer_3.0.exe` (nome em `reviteiros.home.plugin_arquivo`; `REVITEIROS_PLUGIN_URL` troca o destino por um endereço externo). O total aparece no dashboard do painel. O `.exe` **não vai no git**: em produção, copiar para `public/` do repositório na VPS antes do `up -d --build`.
+
 ## Painel administrativo (`/admin`, Filament 4)
 
 Filament 4 (o 5 exige Livewire 4). Funcionários ficam na mesma tabela `users`, com `users.funcao` preenchida; cliente/aluno tem `funcao = null`.

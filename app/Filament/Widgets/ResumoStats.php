@@ -5,6 +5,7 @@ namespace App\Filament\Widgets;
 use App\Enums\TipoItem;
 use App\Models\Download;
 use App\Models\Familia;
+use App\Models\PluginDownload;
 use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
@@ -41,6 +42,10 @@ class ResumoStats extends StatsOverviewWidget
             Stat::make('Downloads (30 dias)', number_format($downloads, 0, ',', '.'))
                 ->chart($porDia(Download::query()))
                 ->color('primary'),
+            Stat::make('Downloads do plugin', number_format(PluginDownload::count(), 0, ',', '.'))
+                ->description(number_format(PluginDownload::where('created_at', '>=', now()->subDays(30))->count(), 0, ',', '.').' nos últimos 30 dias')
+                ->chart($porDia(PluginDownload::query()))
+                ->color('success'),
             Stat::make('Itens publicados', number_format(Familia::ativo()->count(), 0, ',', '.'))
                 ->description(collect(TipoItem::cases())
                     ->map(fn (TipoItem $tipo) => Familia::ativo()->tipo($tipo)->count().' '.mb_strtolower($tipo->getLabel()))

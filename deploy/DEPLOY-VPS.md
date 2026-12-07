@@ -46,6 +46,10 @@ Pré-requisito: leia `/root/web/edge/NOVO-SITE.md` (receita "App em container pr
   7. Mídia de rascunhos exige `WP_API_USER` e `WP_API_APP_PASSWORD` no `.env` (recriar o container após editar).
 - Arquivos de download (zips): `link_download` mantém a URL do WP. Para subir os zips reais, enviar por `rsync` ao volume `app-storage` (`/app/storage/app/private`, dono `www-data`) ou pelo painel.
 
+## Instalador do plugin
+O `.exe` não vai no git. Antes do build (e a cada versão nova), enviar para a pasta do repositório na VPS:
+`scp public/OsReviteiros_Installer_3.0.exe vps:/root/web/osreviteiros/public/` e então `up -d --build` (ele entra na imagem).
+
 ## Atualizar
 `git pull && docker compose -f compose.prod.yaml up -d --build`
 
