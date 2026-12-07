@@ -41,6 +41,8 @@
             @endforeach
             <a href="{{ route('favoritos.index') }}" title="{{ __('Favoritos') }}" aria-label="{{ __('Favoritos') }}"
                class="rv-lateral__link {{ request()->routeIs('favoritos.*') ? 'rv-lateral__link--ativo' : '' }}"><i class="ti ti-heart"></i></a>
+            <a href="{{ route('conta.perfil') }}" title="{{ __('Área do aluno') }}" aria-label="{{ __('Área do aluno') }}"
+               class="rv-lateral__link"><i class="ti ti-user-circle"></i></a>
         </nav>
         <form method="POST" action="{{ route('logout') }}" class="rv-lateral__sair">
             @csrf
