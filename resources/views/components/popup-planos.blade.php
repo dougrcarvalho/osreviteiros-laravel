@@ -53,6 +53,8 @@
                                class="rv-btn {{ $plano->slug === $destaque ? 'rv-btn--dourado' : 'rv-btn--primary' }}">
                                 {{ __('Assinar :plano', ['plano' => __($plano->nome)]) }}
                             </a>
+                        @elseif ($plano->pago)
+                            <p><strong>{{ __('Assinatura indisponível no momento. Fale com o suporte.') }}</strong></p>
                         @endif
                     @else
                         <a href="{{ route('cadastro', ['plano' => $plano->slug]) }}"

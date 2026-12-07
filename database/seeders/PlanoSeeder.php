@@ -17,9 +17,12 @@ class PlanoSeeder extends Seeder
         ];
 
         foreach ($planos as $plano) {
+            // Variável vazia não apaga o link cadastrado no painel (o seeder roda a cada deploy)
+            $checkout = config("reviteiros.checkout.{$plano['slug']}");
+
             Plano::updateOrCreate(
                 ['slug' => $plano['slug']],
-                $plano + ['checkout_url' => config("reviteiros.checkout.{$plano['slug']}")],
+                $plano + ($checkout ? ['checkout_url' => $checkout] : []),
             );
         }
     }

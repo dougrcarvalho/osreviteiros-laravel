@@ -2,7 +2,7 @@
 @switch($botao)
     @case(\App\Services\DownloadService::CADASTRAR)
         <button type="button" class="rv-btn rv-btn--cadastrar" @click="$dispatch('abrir-popup')">
-            <i class="ti ti-user-plus"></i> {{ __('Baixar Grátis') }}
+            <i class="ti ti-user-plus"></i> {{ __('Baixar') }}
         </button>
         @break
 
@@ -23,7 +23,7 @@
             @csrf
             <button type="submit" class="rv-btn rv-btn--baixar">
                 <i class="ti ti-download"></i>
-                {{ $botao === \App\Services\DownloadService::BAIXAR_GRATIS ? __('Baixar Grátis') : __('Baixar') }}
+                {{ $botao === \App\Services\DownloadService::BAIXAR_GRATIS ? __('Baixar') : __('Baixar') }}
             </button>
         </form>
 @endswitch

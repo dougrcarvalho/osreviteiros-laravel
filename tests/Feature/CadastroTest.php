@@ -47,6 +47,23 @@ class CadastroTest extends TestCase
         $this->assertFalse(User::first()->hasPlano(), 'Plano pago não pode ser liberado antes do webhook.');
     }
 
+    public function test_popup_avisa_quando_o_plano_nao_tem_checkout(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('familias.index'))
+            ->assertSee('Assinatura indisponível no momento');
+    }
+
+    public function test_seeder_sem_variavel_mantem_o_checkout_do_painel(): void
+    {
+        config(['reviteiros.checkout.premium' => null]);
+        Plano::where('slug', 'premium')->update(['checkout_url' => 'https://chk.eduzz.com/ABC']);
+
+        $this->seed(\Database\Seeders\PlanoSeeder::class);
+
+        $this->assertSame('https://chk.eduzz.com/ABC', Plano::where('slug', 'premium')->value('checkout_url'));
+    }
+
     public function test_plus_nao_e_oferecido_no_cadastro(): void
     {
         $this->get('/cadastro?plano=plus')
