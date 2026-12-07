@@ -128,10 +128,9 @@ class UsuarioResource extends Resource
             ->columns([
                 TextColumn::make('name')
                     ->label('Nome')
-                    ->searchable()
+                    ->searchable(['name', 'email'])
                     ->sortable()
                     ->description(fn (User $record) => $record->email),
-                TextColumn::make('email')->label('E-mail')->searchable()->hidden(),
                 TextColumn::make('plano.nome')
                     ->label('Plano')
                     ->badge()

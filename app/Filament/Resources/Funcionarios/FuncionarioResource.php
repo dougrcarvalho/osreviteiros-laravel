@@ -88,7 +88,7 @@ class FuncionarioResource extends Resource
         return $table
             ->defaultSort('name')
             ->columns([
-                TextColumn::make('name')->label('Nome')->searchable()->description(fn (User $record) => $record->email),
+                TextColumn::make('name')->label('Nome')->searchable(['name', 'email'])->description(fn (User $record) => $record->email),
                 TextColumn::make('funcao')->label('Perfil')->badge(),
                 TextColumn::make('status')->label('Status')->badge(),
                 TextColumn::make('last_login_at')->label('Último login')->since()->placeholder('Nunca'),

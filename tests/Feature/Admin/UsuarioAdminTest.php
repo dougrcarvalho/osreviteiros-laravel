@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Enums\Funcao;
 use App\Enums\OrigemPlano;
 use App\Enums\StatusConta;
+use App\Filament\Resources\Funcionarios\Pages\ManageFuncionarios;
 use App\Filament\Resources\Usuarios\Pages\EditUsuario;
 use App\Filament\Resources\Usuarios\Pages\ListUsuarios;
 use App\Models\Auditoria;
@@ -126,6 +127,29 @@ class UsuarioAdminTest extends TestCase
         Livewire::test(ListUsuarios::class)
             ->assertCanSeeTableRecords([$this->aluno])
             ->assertCanNotSeeTableRecords([$this->editor]);
+    }
+
+    public function test_pesquisa_por_nome_ou_email(): void
+    {
+        $outro = $this->usuario('gratis');
+
+        Livewire::test(ListUsuarios::class)
+            ->searchTable($this->aluno->email)
+            ->assertCanSeeTableRecords([$this->aluno])
+            ->assertCanNotSeeTableRecords([$outro])
+            ->searchTable($outro->name)
+            ->assertCanSeeTableRecords([$outro]);
+    }
+
+    public function test_pesquisa_de_funcionarios_por_email(): void
+    {
+        $admin = $this->funcionario(Funcao::Administrador);
+        $this->actingAs($admin);
+
+        Livewire::test(ManageFuncionarios::class)
+            ->searchTable($this->editor->email)
+            ->assertCanSeeTableRecords([$this->editor])
+            ->assertCanNotSeeTableRecords([$admin]);
     }
 
     public function test_login_registra_data_e_ip(): void
