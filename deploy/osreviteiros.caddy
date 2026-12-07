@@ -9,6 +9,12 @@ osreviteiros.com.br {
 	reverse_proxy osreviteiros-app:8080
 }
 
+# Central de ajuda: mesmo app; o Laravel separa as páginas pelo host (FAQ_DOMAIN)
+faq.osreviteiros.com.br {
+	encode zstd gzip
+	reverse_proxy osreviteiros-app:8080
+}
+
 # www e a antiga homologação → domínio principal (301, mantém caminho e query)
 www.osreviteiros.com.br, osreviteiros.zivit.com.br {
 	redir https://osreviteiros.com.br{uri} permanent

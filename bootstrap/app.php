@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Idioma pelo prefixo da URL (antes do roteamento)
         $middleware->prepend(\App\Http\Middleware\DefinirIdioma::class);
 
+        // No subdomínio do FAQ só existem as páginas da central (prepend: roda antes do idioma)
+        $middleware->prepend(\App\Http\Middleware\IsolarDominioFaq::class);
+
         $middleware->statefulApi();
 
         // Já logado acessando /login ou /cadastro: vai para a biblioteca de famílias

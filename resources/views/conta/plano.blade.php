@@ -68,7 +68,7 @@
                     <button type="submit" class="rv-btn rv-btn--outline rv-btn--auto">{{ __('Desistir do cancelamento') }}</button>
                 </form>
             @else
-                <p>{{ __('Você pode cancelar quando quiser. O acesso é encerrado no cancelamento; na primeira compra há reembolso em até 7 dias.') }}</p>
+                <p>{{ __('Você pode cancelar quando quiser. O acesso continua até o fim do período já pago; na primeira compra há reembolso em até 7 dias.') }}</p>
 
                 <form method="POST" action="{{ route('conta.cancelamento') }}" x-data="{ aberto: @js($errors->any()) }">
                     @csrf
@@ -81,7 +81,7 @@
                             @error('motivo')<p class="rv-erro-campo">{{ $message }}</p>@enderror
                         </div>
                         <label class="rv-campo flex items-center gap-2 text-sm">
-                            <input type="checkbox" name="confirmar" value="1" required> {{ __('Entendo que o acesso ao plano será encerrado.') }}
+                            <input type="checkbox" name="confirmar" value="1" required> {{ __('Entendo que o acesso ao plano termina no fim do período já pago.') }}
                         </label>
                         @error('confirmar')<p class="rv-erro-campo">{{ $message }}</p>@enderror
                         <button type="submit" class="rv-btn rv-btn--perigo rv-btn--auto">{{ __('Confirmar cancelamento') }}</button>

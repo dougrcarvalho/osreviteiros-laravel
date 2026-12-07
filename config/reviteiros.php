@@ -40,6 +40,12 @@ return [
 
     // Página inicial (textos aprovados em reviteiros-design/design/home.html).
     // Valores entre colchetes são dados que ainda faltam.
+    // Central de ajuda, no subdomínio. Sem FAQ_DOMAIN usa faq.<host do APP_URL>
+    'faq_central' => [
+        'dominio'       => env('FAQ_DOMAIN') ?: 'faq.'.preg_replace('/^www\./', '', (string) parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
+        'email_suporte' => 'suporteosreviteiros@gmail.com',
+    ],
+
     'home' => [
         // Instalador do plugin (em public/). REVITEIROS_PLUGIN_URL aponta para outro endereço, se hospedado fora.
         // Os botões sempre passam pela rota plugin.download, que conta o download.
@@ -148,7 +154,7 @@ return [
             ['pergunta' => 'Como acesso as famílias depois de assinar?', 'resposta' => 'Você recebe dois e-mails com os dados de acesso. É só entrar no plugin dentro do Revit ou no site com o mesmo login.'],
             ['pergunta' => 'Funciona no Revit LT?', 'resposta' => '[Confirmar a resposta atual do site sobre compatibilidade e versões suportadas.]'],
             ['pergunta' => 'Posso pagar com Pix?', 'resposta' => 'Sim. O Pix recorrente é feito pelo suporte via WhatsApp; no cartão a assinatura é automática.'],
-            ['pergunta' => 'Posso cancelar quando quiser?', 'resposta' => 'Sim, a qualquer momento. O acesso é encerrado no cancelamento. Na primeira compra há reembolso em até 7 dias.'],
+            ['pergunta' => 'Posso cancelar quando quiser?', 'resposta' => 'Sim, a qualquer momento. O acesso continua até o fim do período já pago. Na primeira compra há reembolso em até 7 dias.'],
             ['pergunta' => 'E se eu não encontrar a família que preciso?', 'resposta' => 'No plano Premium você pede a família e a equipe modela. Empresas podem contratar prioridade nos pedidos.'],
             ['pergunta' => 'Os cursos estão inclusos?', 'resposta' => 'Sim, no Premium: mais de 37 cursos e 900 aulas, do Revit básico ao MEP, estrutural e renderização.'],
         ],

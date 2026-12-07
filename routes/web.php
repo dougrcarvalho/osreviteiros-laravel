@@ -6,6 +6,7 @@ use App\Http\Controllers\ContaController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\FabricanteController;
 use App\Http\Controllers\FamiliaController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FavoritoController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PasswordResetController;
@@ -14,6 +15,16 @@ use App\Models\Familia;
 use App\Support\UrlListagem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+// Central de ajuda (subdomínio). Precisa vir antes das rotas sem domínio, que também casariam com "/"
+Route::domain(config('reviteiros.faq_central.dominio'))->group(function () {
+    Route::get('/', [FaqController::class, 'index'])->name('faq.index');
+    Route::get('/colecoes/{categoria}', [FaqController::class, 'colecao'])->name('faq.colecao');
+    Route::get('/artigos/{artigo}', [FaqController::class, 'artigo'])->name('faq.artigo');
+    Route::post('/artigos/{artigo}/avaliacao', [FaqController::class, 'avaliar'])
+        ->middleware('throttle:10,1')
+        ->name('faq.avaliar');
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 

@@ -46,6 +46,7 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Catálogo'),
                 NavigationGroup::make('Assinantes'),
+                NavigationGroup::make('Central de ajuda'),
                 NavigationGroup::make('Administração')->collapsed(),
             ])
             ->sidebarCollapsibleOnDesktop()

@@ -317,7 +317,15 @@ Usuário logado favorita famílias, texturas e projetos pelo coração (`<x-favo
 
 `ContaController` + views em `resources/views/conta/` (`<x-conta.layout>` com abas): **Meus dados** (só o nome é editável; e-mail só pelo suporte; senha pelo fluxo "esqueci minha senha"), **Plano e assinatura** (plano atual, preço/benefícios da config da home, upgrade, cancelamento, histórico de trocas de `plano_historicos`) e **Histórico de uso** (`UsoService`: downloads totais/por tipo/itens diferentes e lista paginada, filtro `?tipo=`; vem da tabela `downloads`).
 - **Upgrade** = botão para o checkout do plano (`CadastroService::checkoutUrl`, Hotmart); o plano só muda quando o pagamento confirma (webhook) ou a equipe altera. Planos oferecidos: pagos acima do atual, sem o Plus.
-- **Cancelamento**: a cobrança é no gateway, então o site só **registra o pedido** (`solicitacoes_cancelamento`, `CancelamentoService`; grava na Auditoria com `forcar: true`, evento `cancelamento_solicitado`). O plano **não muda** na hora: a equipe cancela no gateway e aplica o Grátis (`AssinaturaService::alterarPlano`), que dá o pedido como atendido. O assinante pode desistir enquanto estiver pendente.
+- **Cancelamento**: a cobrança é no gateway, então o site só **registra o pedido** (`solicitacoes_cancelamento`, `CancelamentoService`; grava na Auditoria com `forcar: true`, evento `cancelamento_solicitado`). O plano **não muda** na hora: a equipe cancela no gateway e, **só no fim do período já pago** (o acesso vale até lá), aplica o Grátis (`AssinaturaService::alterarPlano`), que dá o pedido como atendido. O assinante pode desistir enquanto estiver pendente.
+
+## Central de ajuda (subdomínio FAQ)
+
+`faq.<host do APP_URL>` (`FAQ_DOMAIN` troca; local: http://faq.localhost:8090), no mesmo app. Só em português, sem `__()`.
+- **Rotas** com `Route::domain()` no topo de `routes/web.php` (`/`, `/colecoes/{slug}`, `/artigos/{slug}`). O middleware global `IsolarDominioFaq` manda qualquer outro caminho do subdomínio para o domínio principal (301): rota nova do FAQ precisa entrar em `CAMINHOS`.
+- **Dados**: `faq_categorias` e `faq_artigos` (resposta em HTML, sanitizada na saída; `busca_texto` sem HTML). Views em `resources/views/faq/`, layout `<x-faq.layout>` (sem Livewire/Alpine).
+- **Painel** → Central de ajuda: Perguntas e respostas e Categorias (Administrador e Editor).
+- **Conteúdo inicial**: `database/seeders/faq/` + `FaqSeeder`, que só roda com a central vazia (depois, quem manda é o painel).
 
 ## Instalador do plugin
 

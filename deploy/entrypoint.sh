@@ -5,7 +5,7 @@ cd /app
 # Link público do storage (idempotente)
 php artisan storage:link --force >/dev/null 2>&1 || true
 
-# Aguarda o banco e aplica migrations + dados-base (planos e taxonomias; idempotentes)
+# Aguarda o banco e aplica migrations + dados-base (planos, taxonomias e FAQ inicial; idempotentes)
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   i=0
   until php artisan migrate --force; do
@@ -14,6 +14,7 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   done
   php artisan db:seed --class=PlanoSeeder --force
   php artisan db:seed --class=TaxonomiaSeeder --force
+  php artisan db:seed --class=FaqSeeder --force
 fi
 
 php artisan config:cache

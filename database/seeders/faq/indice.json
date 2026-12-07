@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "basicos",
+    "nome": "Básicos",
+    "descricao": "Conheça o plugin Reviteiros e o que cada plano inclui",
+    "icone": "ti-book",
+    "artigos": [
+      {
+        "slug": "o-que-e-o-plugin-reviteiros-para-revit",
+        "titulo": "Plugin Reviteiros para Revit: O que é, como funciona e como acessar a biblioteca"
+      },
+      {
+        "slug": "plano-gratis-reviteiros-o-que-esta-incluso-e-como-funciona",
+        "titulo": "Plano Grátis Reviteiros: O que está incluso e como funciona?"
+      },
+      {
+        "slug": "plano-basic-os-reviteiros-o-que-esta-incluso-e-como-funciona",
+        "titulo": "Plano Basic Os Reviteiros: O que está incluso e como funciona?"
+      },
+      {
+        "slug": "plano-premium-os-reviteiros-o-que-esta-incluso-e-vale-a-pena",
+        "titulo": "Plano Premium Os Reviteiros: O que está incluso e vale a pena?"
+      }
+    ]
+  },
+  {
+    "slug": "conta",
+    "nome": "Conta",
+    "descricao": "Cadastro, senha, e-mail e acesso à sua conta",
+    "icone": "ti-user-circle",
+    "artigos": [
+      {
+        "slug": "como-criar-uma-conta-na-os-reviteiros-passo-a-passo-completo",
+        "titulo": "Como criar uma conta na Os Reviteiros (Passo a passo completo)"
+      },
+      {
+        "slug": "nao-recebi-o-e-mail-de-confirmacao-do-cadastro-o-que-fazer",
+        "titulo": "Não recebi o e-mail de confirmação do cadastro: o que fazer?"
+      },
+      {
+        "slug": "nao-lembro-minha-senha",
+        "titulo": "Não lembro minha senha"
+      },
+      {
+        "slug": "nao-lembro-ou-cadastrei-meu-e-mail-errado-como-recuperar-o-acesso",
+        "titulo": "Não lembro ou cadastrei meu e-mail errado: como recuperar o acesso?"
+      },
+      {
+        "slug": "posso-instalar-o-plugin-e-acessar-minha-conta-reviteiros-em-varios-dispositivos",
+        "titulo": "Posso instalar o plugin e acessar minha conta Reviteiros em vários dispositivos?"
+      },
+      {
+        "slug": "cancelamento-da-assinatura-ou-pausa-temporaria",
+        "titulo": "Cancelamento da assinatura ou pausa temporária"
+      }
+    ]
+  },
+  {
+    "slug": "pagamentos",
+    "nome": "Pagamentos",
+    "descricao": "Assinatura, formas de pagamento, recibos e descontos",
+    "icone": "ti-credit-card",
+    "artigos": [
+      {
+        "slug": "como-criar-uma-assinatura-na-os-reviteiros-passo-a-passo-completo",
+        "titulo": "Como criar uma assinatura na Os Reviteiros (Passo a passo completo)"
+      },
+      {
+        "slug": "formas-de-pagamento-na-os-reviteiros-metodos-aceitos-e-como-pagar",
+        "titulo": "Formas de pagamento na Os Reviteiros: métodos aceitos e como pagar"
+      },
+      {
+        "slug": "assinatura-reviteiros-como-funciona-a-renovacao-e-como-verificar-a-data",
+        "titulo": "Assinatura Reviteiros: como funciona a renovação e como verificar a data"
+      },
+      {
+        "slug": "assinatura-reviteiros-tem-fidelidade-ou-tempo-minimo",
+        "titulo": "Assinatura Reviteiros: tem fidelidade ou tempo mínimo?"
+      },
+      {
+        "slug": "como-alterar-o-metodo-de-pagamento-da-assinatura-reviteiros",
+        "titulo": "Como alterar o método de pagamento da assinatura Reviteiros"
+      },
+      {
+        "slug": "download-de-faturas-e-recibos-da-assinatura-reviteiros",
+        "titulo": "Download de faturas e recibos da assinatura Reviteiros"
+      },
+      {
+        "slug": "moeda-conversao-e-pagamentos-internacionais-na-os-reviteiros",
+        "titulo": "Moeda, conversão e pagamentos internacionais na Os Reviteiros"
+      },
+      {
+        "slug": "descontos-da-os-reviteiros-empresas-estudantes-e-grupos",
+        "titulo": "Descontos da Os Reviteiros: empresas, estudantes e grupos"
+      }
+    ]
+  },
+  {
+    "slug": "plugin",
+    "nome": "Plugin",
+    "descricao": "Instalação, requisitos e uso do plugin no Revit",
+    "icone": "ti-plug",
+    "artigos": [
+      {
+        "slug": "pre-requisitos-do-plugin-reviteiros-o-que-voce-precisa-para-usar-no-revit",
+        "titulo": "Pré-requisitos do plugin Reviteiros: o que você precisa para usar no Revit"
+      },
+      {
+        "slug": "como-baixar-instalar-e-acessar-o-plugin-reviteiros-no-revit",
+        "titulo": "Como baixar, instalar e acessar o plugin Reviteiros no Revit"
+      },
+      {
+        "slug": "onde-encontrar-o-plugin-reviteiros-no-revit",
+        "titulo": "Onde encontrar o plugin Reviteiros no Revit"
+      },
+      {
+        "slug": "conhecendo-a-interface-do-plugin-reviteiros",
+        "titulo": "Conhecendo a Interface do Plugin Reviteiros"
+      },
+      {
+        "slug": "as-familias-reviteiros-funcionam-em-outros-softwares-alem-do-revit",
+        "titulo": "As famílias Reviteiros funcionam em outros softwares além do Revit?"
+      }
+    ]
+  }
+]

@@ -8,7 +8,7 @@ use App\Models\User;
 /**
  * Cancelamento pedido pelo assinante. Como a cobrança é no gateway (Hotmart),
  * o pedido fica registrado e visível na Auditoria; o plano só muda quando a equipe
- * (ou o webhook) aplica o plano Grátis — nesse momento o pedido é dado como atendido
+ * (ou o webhook) aplica o plano Grátis, no fim do período já pago — nesse momento o pedido é dado como atendido
  * (AssinaturaService::alterarPlano).
  */
 class CancelamentoService

@@ -50,6 +50,13 @@ Pré-requisito: leia `/root/web/edge/NOVO-SITE.md` (receita "App em container pr
 O `.exe` não vai no git. Antes do build (e a cada versão nova), enviar para a pasta do repositório na VPS:
 `scp public/OsReviteiros_Installer_3.0.exe vps:/root/web/osreviteiros/public/` e então `up -d --build` (ele entra na imagem).
 
+## Central de ajuda (faq.osreviteiros.com.br)
+Mesmo container e banco do site; o Laravel separa pelo host.
+1. Cloudflare: registro DNS `faq` apontando para a VPS (mesmo modo SSL do domínio principal).
+2. Atualizar o código e `docker compose -f compose.prod.yaml up -d --build` (a migration e o conteúdo inicial entram sozinhos).
+3. Copiar `deploy/osreviteiros.caddy` para `/root/web/edge/sites/` e recarregar o Caddy da borda.
+4. `.env`: nada a fazer se `APP_URL=https://osreviteiros.com.br` (o subdomínio vira `faq.<host>`); para outro endereço, `FAQ_DOMAIN=`.
+
 ## Atualizar
 `git pull && docker compose -f compose.prod.yaml up -d --build`
 
