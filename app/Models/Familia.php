@@ -71,11 +71,12 @@ class Familia extends Model
         return $q->where('tipo', $tipo instanceof TipoItem ? $tipo->value : $tipo);
     }
 
-    public function scopeComTermo(Builder $q, int $taxonomiaId, string $slug): Builder
+    /** @param  string|list<string>  $slugs  com mais de um, basta o item ter um deles */
+    public function scopeComTermo(Builder $q, int $taxonomiaId, string|array $slugs): Builder
     {
         return $q->whereHas('categorias', fn (Builder $c) => $c
             ->where('taxonomia_id', $taxonomiaId)
-            ->where('slug', $slug));
+            ->whereIn('slug', (array) $slugs));
     }
 
     // ─── Helpers de acesso ──────────────────────────────────────

@@ -41,9 +41,6 @@ return [
     // Página inicial (textos aprovados em reviteiros-design/design/home.html).
     // Valores entre colchetes são dados que ainda faltam.
     'home' => [
-        // Número exibido no hero, no meta description e no link "Ver as … famílias"
-        'total_familias' => 5422,
-
         // Instalador do plugin (em public/). REVITEIROS_PLUGIN_URL aponta para outro endereço, se hospedado fora.
         // Os botões sempre passam pela rota plugin.download, que conta o download.
         'plugin_arquivo' => 'OsReviteiros_Installer_3.0.exe',
@@ -84,20 +81,21 @@ return [
             ['nome' => 'Fritz Hansen', 'slug' => 'fritz-hansen', 'logo' => 'images/logos/19_Fritz-Hansen.png'],
         ],
 
-        // "Navegue por ambiente": slug = termo da taxonomia `cat` de Famílias.
+        // "Navegue por ambiente": slug = termo da taxonomia `cat` de Famílias
+        // (vários separados por vírgula: o card conta e lista os itens de qualquer um deles).
         // `imagem` = caminho em public/ (png, jpg ou webp; ex.: images/ambientes/banheiro.jpg)
         'categorias' => [
             ['nome' => 'Banheiro', 'slug' => 'banheiro', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/banheiro.webp'],
             ['nome' => 'Cozinha', 'slug' => 'cozinha', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/cozinha.webp'],
-            ['nome' => 'Sala de estar', 'slug' => 'sala-de-estar', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/sala-de-estar.webp'],
-            ['nome' => 'Dormitório', 'slug' => 'dormitorio', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/dormitorio.webp'],
+            ['nome' => 'Sala de estar', 'slug' => 'sala', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/sala-de-estar.webp'],
+            ['nome' => 'Dormitório', 'slug' => 'quarto', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/dormitorio.webp'],
             ['nome' => 'Escritório', 'slug' => 'escritorio', 'imagem' => 'images/ambientes/webp/escritorio.webp'],
-            ['nome' => 'Área externa', 'slug' => 'area-externa', 'imagem' => 'images/ambientes/webp/area-externa.webp'],
+            ['nome' => 'Área externa', 'slug' => 'area-de-lazer,paisagismo,patio-e-jardim', 'imagem' => 'images/ambientes/webp/area-externa.webp'],
             ['nome' => 'Hidrossanitário', 'slug' => 'hidrossanitario', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/hidrossanitario.webp'],
-            ['nome' => 'Elétrica', 'slug' => 'eletrica', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/eletrica.webp'],
+            ['nome' => 'Elétrica', 'slug' => 'eletrico', 'destaque_mobile' => true, 'imagem' => 'images/ambientes/webp/eletrica.webp'],
             ['nome' => 'Iluminação', 'slug' => 'iluminacao', 'imagem' => 'images/ambientes/webp/iluminacao.webp'],
             ['nome' => 'Acessibilidade', 'slug' => 'acessibilidade', 'imagem' => 'images/ambientes/webp/acessibilidade.webp'],
-            ['nome' => 'Portas e janelas', 'slug' => 'portas-e-janelas', 'imagem' => 'images/ambientes/webp/portas-e-janelas.webp'],
+            ['nome' => 'Portas e janelas', 'slug' => 'portas,janelas,porta', 'imagem' => 'images/ambientes/webp/portas-e-janelas.webp'],
             ['nome' => 'Eletrodomésticos', 'slug' => 'eletrodomesticos', 'imagem' => 'images/ambientes/webp/eletrodomesticos.webp'],
         ],
 

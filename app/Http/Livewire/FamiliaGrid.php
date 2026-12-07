@@ -343,12 +343,15 @@ class FamiliaGrid extends Component
             }
 
             if (filled($valor)) {
-                // Marca aceita várias (um chip por fabricante); as demais, um valor só
-                foreach ($tax->usaFabricante() ? FamiliaBuscaService::lista($valor) : [$valor] as $slug) {
+                // Marca: um chip por fabricante. Demais: um chip só, mesmo com vários termos
+                // (links como "Portas e janelas" da home), pois remover limpa a taxonomia
+                $slugs = FamiliaBuscaService::lista($valor);
+
+                foreach ($tax->usaFabricante() ? array_map(fn ($s) => [$s], $slugs) : [$slugs] as $grupo) {
                     $ativas[] = [
                         'taxonomia' => $tax,
-                        'valor'     => $slug,
-                        'nome'      => $categorias->rotulo($tax, $slug),
+                        'valor'     => implode(',', $grupo),
+                        'nome'      => implode(', ', array_map(fn ($s) => $categorias->rotulo($tax, $s), $grupo)),
                         'fixo'      => $this->ehMarcaFixa($tax),
                     ];
                 }

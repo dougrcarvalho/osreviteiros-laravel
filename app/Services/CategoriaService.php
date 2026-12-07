@@ -96,10 +96,11 @@ class CategoriaService
         return $slug;
     }
 
-    /** Invalida o cache de opções (chamado quando termos, itens ou taxonomias mudam) */
+    /** Invalida o cache de opções e o da home (chamado quando termos, itens ou taxonomias mudam) */
     public function limparCache(): void
     {
         Cache::forever(self::CACHE_VERSAO, $this->versao() + 1);
+        HomeService::limparCache();
     }
 
     private function versao(): int

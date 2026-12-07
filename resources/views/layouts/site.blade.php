@@ -40,7 +40,7 @@
 <body>
 @php
     $pluginUrl = route('plugin.download');
-    $totalFamilias = \App\Support\Idiomas::numero(config('reviteiros.home.total_familias'));
+    $totalFamilias = \App\Support\Idiomas::numero(app(\App\Services\HomeService::class)->totalFamilias());
     $links = [
         [__('Famílias'), route('familias.index')],
         [__('Texturas'), route('texturas.index')],
@@ -170,7 +170,7 @@
                 </nav>
             </div>
 
-            <span class="text-[13px] lg:row-start-2 lg:col-start-1 lg:text-[15px]">© {{ date('Y') }} Os Reviteiros · CNPJ {{ config('reviteiros.home.cnpj') }}</span>
+            <span class="text-[13px] lg:row-start-2 lg:col-start-1 lg:text-[15px]">© {{ date('Y') }} Os Reviteiros · {{ config('reviteiros.home.cnpj') }}</span>
         </div>
     </footer>
 

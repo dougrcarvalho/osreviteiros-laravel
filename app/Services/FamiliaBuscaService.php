@@ -15,7 +15,8 @@ use Illuminate\Database\Eloquent\Builder;
  *   gratis      1 = só "acessar grátis"
  *   marca       slug de um ou mais fabricantes, separados por vírgula (vale em qualquer biblioteca; OR entre eles)
  *   busca       texto livre
- *   <slug>      slug de qualquer taxonomia da biblioteca (cat, sub, cor, tipo…)
+ *   <slug>      slug de qualquer taxonomia da biblioteca (cat, sub, cor, tipo…);
+ *               aceita vários separados por vírgula (OR entre eles)
  *
  * Os slugs de taxonomia só valem com `biblioteca` definida, pois o mesmo
  * slug ("cat") existe em cada biblioteca com termos diferentes.
@@ -93,7 +94,7 @@ class FamiliaBuscaService
                     continue;
                 }
 
-                $query->comTermo($taxonomia->id, $valor);
+                $query->comTermo($taxonomia->id, self::lista($valor));
             }
         }
 

@@ -17,31 +17,53 @@ use Illuminate\Support\Str;
  */
 class HomeService
 {
-    public const CACHE_KEY = 'home.dados';
+    public const CACHE_KEY = 'home.dados.v2';
 
     public const CACHE_TTL = 3600;
 
     public function __construct(private TaxonomiaService $taxonomias) {}
 
-    /** O cache guarda URLs e números formatados: uma entrada por idioma (o padrão mantém a chave original) */
-    private function chaveCache(): string
+    /** Descarta o cache de todos os idiomas (o catálogo mudou) */
+    public static function limparCache(): void
     {
-        return app()->getLocale() === Idiomas::padrao() ? self::CACHE_KEY : self::CACHE_KEY.'.'.app()->getLocale();
+        foreach (array_keys(config('idiomas.disponiveis')) as $idioma) {
+            Cache::forget(self::chaveCache($idioma));
+        }
+    }
+
+    /** O cache guarda URLs e números formatados: uma entrada por idioma (o padrão mantém a chave original) */
+    private static function chaveCache(string $idioma): string
+    {
+        return $idioma === Idiomas::padrao() ? self::CACHE_KEY : self::CACHE_KEY.'.'.$idioma;
+    }
+
+    /** Famílias ativas no catálogo (hero, meta description e cabeçalho do site) */
+    public function totalFamilias(): int
+    {
+        return $this->banco()['total'];
+    }
+
+    private function banco(): array
+    {
+        $config = config('reviteiros.home');
+
+        return Cache::remember(self::chaveCache(app()->getLocale()), self::CACHE_TTL, fn () => [
+            'total' => Familia::ativo()->tipo(TipoItem::Familia)->count(),
+            'categorias' => $this->contagemCategorias(array_column($config['categorias'], 'slug')),
+            'fabricantes' => Fabricante::whereIn('slug', array_column($config['fabricantes'], 'slug'))->pluck('slug')->all(),
+            'populares' => $this->maisBaixadas(),
+        ]);
     }
 
     public function dados(): array
     {
         $config = config('reviteiros.home');
 
-        $banco = Cache::remember($this->chaveCache(), self::CACHE_TTL, fn () => [
-            'categorias' => $this->contagemCategorias(array_column($config['categorias'], 'slug')),
-            'fabricantes' => Fabricante::whereIn('slug', array_column($config['fabricantes'], 'slug'))->pluck('slug')->all(),
-            'populares' => $this->maisBaixadas(),
-        ]);
+        $banco = $this->banco();
 
         return [
-            'total' => $config['total_familias'],
-            'totalFmt' => Idiomas::numero($config['total_familias']),
+            'total' => $banco['total'],
+            'totalFmt' => Idiomas::numero($banco['total']),
             'buscas' => $this->buscas($config['buscas']),
             'video' => $config['video'],
             'pluginUrl' => route('plugin.download'),
@@ -74,16 +96,24 @@ class HomeService
     /** Ambiente sem termo correspondente no banco: sem link e contagem "[Nº]" */
     private function categorias(array $lista, array $contagens): array
     {
-        return array_map(fn (array $c) => [
-            'nome' => __($c['nome']),
-            'destaque_mobile' => $c['destaque_mobile'] ?? false,
-            'imagem' => $c['imagem'] ? asset($c['imagem']) : null,
-            'url' => array_key_exists($c['slug'], $contagens) ? route('familias.index', ['cat' => $c['slug']]) : null,
-            'total' => array_key_exists($c['slug'], $contagens) ? Idiomas::numero($contagens[$c['slug']]) : '[Nº]',
-        ], $lista);
+        return array_map(function (array $c) use ($contagens) {
+            $dados = $contagens[$c['slug']] ?? null;
+
+            return [
+                'nome' => __($c['nome']),
+                'destaque_mobile' => $c['destaque_mobile'] ?? false,
+                'imagem' => $c['imagem'] ? asset($c['imagem']) : null,
+                'url' => $dados ? route('familias.index', ['cat' => $dados['cat']]) : null,
+                'total' => $dados ? Idiomas::numero($dados['total']) : '[Nº]',
+            ];
+        }, $lista);
     }
 
-    /** @return array<string, int> slug do termo → famílias ativas */
+    /**
+     * Um item com mais de um termo do mesmo ambiente conta uma vez só.
+     *
+     * @return array<string, array{cat: string, total: int}> slug da config → termos existentes e famílias ativas
+     */
     private function contagemCategorias(array $slugs): array
     {
         $taxonomia = $this->taxonomias->porSlug(TipoItem::Familia, 'cat');
@@ -92,11 +122,19 @@ class HomeService
             return [];
         }
 
-        return Categoria::daTaxonomia($taxonomia)
-            ->whereIn('slug', $slugs)
-            ->withCount(['familias' => fn ($query) => $query->ativo()])
-            ->pluck('familias_count', 'slug')
-            ->all();
+        $existentes = Categoria::daTaxonomia($taxonomia)->pluck('slug')->all();
+        $contagens = [];
+
+        foreach ($slugs as $slug) {
+            if ($termos = array_values(array_intersect(FamiliaBuscaService::lista($slug), $existentes))) {
+                $contagens[$slug] = [
+                    'cat' => implode(',', $termos),
+                    'total' => Familia::ativo()->tipo(TipoItem::Familia)->comTermo($taxonomia->id, $termos)->count(),
+                ];
+            }
+        }
+
+        return $contagens;
     }
 
     /** As 4 famílias mais baixadas nos últimos 7 dias, completadas pelo total histórico */
@@ -117,6 +155,8 @@ class HomeService
             $ids = array_merge($ids, Familia::ativo()->tipo(TipoItem::Familia)
                 ->whereNotIn('id', $ids)
                 ->orderByDesc('downloads_count')
+                ->latest()
+                ->orderByDesc('id')
                 ->limit($limite - count($ids))
                 ->pluck('id')
                 ->all());
@@ -132,7 +172,7 @@ class HomeService
                 'url' => $f->urlPublica(),
                 'imagem' => $f->imagem_url,
                 'fabricante' => $f->fabricante?->nome,
-                'downloads' => Idiomas::numero($f->downloads_count),
+                'downloads' => $f->downloads_count ? Idiomas::numero($f->downloads_count) : null,
                 'selo' => $this->selo($f),
             ])
             ->values()

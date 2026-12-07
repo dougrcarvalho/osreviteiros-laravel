@@ -42,7 +42,7 @@ O catálogo tem 3 tipos de item (`TipoItem`), cada um com URL e **taxonomias pr�
 
 **Paginação SEO do infinite scroll**: cada bloco de 48 itens é uma página com URL própria (`/familias-revit/page/3/`, formato do WordPress, com barra final). A página renderiza no servidor só os itens dela, com `canonical`, `rel=prev/next` e links `<a>` rastreáveis. Conforme o usuário rola, a URL troca sozinha para a página visível (`history.replaceState`, sem criar histórico). Aberta direto no meio, a grade começa naquela página e oferece "Carregar resultados anteriores". `/page/1/` → 301 para a base; página além da última → 404. URLs antigas (`/familias`, `/texturas`, `/projetos`) → 301.
 
-Todos os filtros são **acumulativos** (AND logic). Uma taxonomia com *pai* só aparece depois que o pai é escolhido; sem pai, aparece desde o início (faceta independente). **Para criar uma classificação nova (ex.: "Cor" em Famílias): Painel → Administração → Taxonomias** — ela passa a existir no formulário do item, nos filtros (`?cor=azul`), na busca e na API, sem alterar código. Detalhes em `docs/specs/taxonomias.md`.
+Todos os filtros são **acumulativos** (AND logic); dentro de uma mesma taxonomia, vários termos separados por vírgula (`?cat=portas,janelas`) trazem os itens de qualquer um deles (usado nos cards "Navegue por ambiente" da home). Uma taxonomia com *pai* só aparece depois que o pai é escolhido; sem pai, aparece desde o início (faceta independente). **Para criar uma classificação nova (ex.: "Cor" em Famílias): Painel → Administração → Taxonomias** — ela passa a existir no formulário do item, nos filtros (`?cor=azul`), na busca e na API, sem alterar código. Detalhes em `docs/specs/taxonomias.md`.
 
 ### Planos de Acesso
 

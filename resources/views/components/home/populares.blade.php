@@ -47,7 +47,7 @@
                     <div class="p-3 lg:p-4 flex flex-col gap-2.5 lg:gap-3 flex-auto justify-between">
                         <div class="flex flex-col gap-0.5 lg:gap-[3px]">
                             <h3 class="text-[15px] lg:text-base font-semibold leading-[1.3]">{{ $familia['nome'] }}</h3>
-                            <span class="text-xs lg:text-[13px] text-rv-ink-3">{{ $familia['fabricante'] }}<span class="hidden md:inline">{{ $familia['fabricante'] ? ' · ' : '' }}{{ __(':total downloads', ['total' => $familia['downloads']]) }}</span></span>
+                            <span class="text-xs lg:text-[13px] text-rv-ink-3">{{ $familia['fabricante'] }}@if ($familia['downloads'])<span class="hidden md:inline">{{ $familia['fabricante'] ? ' · ' : '' }}{{ __(':total downloads', ['total' => $familia['downloads']]) }}</span>@endif</span>
                         </div>
                         <a href="{{ $familia['url'] }}" aria-label="{{ __('Inserir no Revit') }}: {{ $familia['nome'] }}"
                            class="flex justify-center items-center gap-2 min-h-11 rounded-lg lg:rounded-rv-btn border border-rv-ink text-rv-ink hover:bg-rv-ink hover:text-white font-semibold text-sm lg:text-[15px]">

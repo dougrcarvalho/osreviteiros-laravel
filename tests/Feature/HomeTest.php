@@ -22,6 +22,8 @@ class HomeTest extends TestCase
 
     public function test_home_tem_seo_e_um_unico_h1(): void
     {
+        $this->familia('Bacia Monobloco');
+
         $html = $this->get('/')
             ->assertOk()
             ->assertSee('<html lang="pt-BR">', false)
@@ -36,7 +38,7 @@ class HomeTest extends TestCase
 
         preg_match('/<meta name="description" content="([^"]+)"/', $html, $m);
         $this->assertLessThanOrEqual(155, mb_strlen(html_entity_decode($m[1])));
-        $this->assertStringContainsString('5.422 famílias', html_entity_decode($m[1]));
+        $this->assertStringContainsString('1 famílias', html_entity_decode($m[1]));
     }
 
     public function test_json_ld_valido_com_os_tipos_exigidos(): void
@@ -77,7 +79,7 @@ class HomeTest extends TestCase
             ->assertSee('aria-expanded="false"', false)
             ->assertSee('data-rv-cta-hero', false)
             ->assertSee('id="rv-barra-acao" hidden', false)
-            ->assertSee('5.422 famílias no Revit');
+            ->assertSee('0 famílias no Revit');
     }
 
     public function test_celular_mostra_seis_ambientes_e_o_desktop_mostra_todos(): void
@@ -126,6 +128,38 @@ class HomeTest extends TestCase
             ->assertSee('1 famílias')
             ->assertSee('href="'.route('fabricantes.show', 'deca').'"', false)
             ->assertSee('[Nº] famílias'); // ambientes sem termo no banco
+    }
+
+    public function test_ambiente_com_varias_categorias_conta_cada_familia_uma_vez(): void
+    {
+        $portas = $this->categoria('Portas');
+        $janelas = $this->categoria('Janelas');
+        $this->familia('Porta Balcão', [$portas, $janelas]);
+        $this->familia('Janela Maxim-ar', [$janelas]);
+        $this->familia('Mesa Redonda');
+
+        $url = route('familias.index', ['cat' => 'portas,janelas']);
+
+        $this->get('/')->assertSee('href="'.$url.'"', false)->assertSee('2 famílias');
+
+        $this->get($url)
+            ->assertSee('Porta Balcão')
+            ->assertSee('Janela Maxim-ar')
+            ->assertDontSee('Mesa Redonda')
+            ->assertSee('Portas, Janelas');
+    }
+
+    public function test_total_de_familias_acompanha_o_catalogo(): void
+    {
+        $this->familia('Primeira');
+        $this->familia('Inativa', [], ['ativo' => false]);
+
+        $this->get('/')->assertSee('1 famílias no Revit');
+
+        // Cadastrar um item descarta o cache da home
+        $this->familia('Segunda');
+
+        $this->get('/')->assertSee('2 famílias no Revit');
     }
 
     public function test_mais_baixadas_da_semana(): void
