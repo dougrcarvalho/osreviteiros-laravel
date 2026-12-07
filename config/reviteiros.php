@@ -9,6 +9,16 @@ return [
         'premium' => env('CHECKOUT_PREMIUM_URL'),
     ],
 
+    // Código final da URL de webhook de cada plano (/wp-json/automatorwp/webhooks/{codigo})
+    'webhooks' => [
+        'eduzz' => [
+            'gratis' => env('EDUZZ_WEBHOOK_GRATIS'),
+            'basic' => env('EDUZZ_WEBHOOK_BASIC'),
+            'plus' => env('EDUZZ_WEBHOOK_PLUS'),
+            'premium' => env('EDUZZ_WEBHOOK_PREMIUM'),
+        ],
+    ],
+
     // Arquivos (.zip/.rfa) enviados pelo painel
     'arquivos' => [
         'disk' => env('REVITEIROS_ARQUIVOS_DISK', 'local'), // local (VPS, privado) | s3

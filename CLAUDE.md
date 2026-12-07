@@ -211,7 +211,9 @@ gap: 16px;
 
 - **Hotmart:** planos Basic e Premium
 - **Eduzz:** plano Grátis (cadastro direto)
-- Após pagamento: webhook atualiza `users.plan_id` no banco
+- Após pagamento: webhook atualiza `users.plano_id` no banco
+- **Eduzz (implementado)**: `POST /wp-json/automatorwp/webhooks/{codigo}` (`routes/webhooks.php`, sem sessão/CSRF), as mesmas URLs do WordPress. O código identifica o plano (`EDUZZ_WEBHOOK_*` no `.env`). `EduzzWebhookService` cria a conta se não existir e cada notificação fica em `webhook_eventos` (com o que foi feito dela).
+- **Hotmart**: webhook ainda não implementado
 
 ---
 
