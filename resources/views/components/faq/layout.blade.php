@@ -60,5 +60,7 @@
             <p>© {{ date('Y') }} Os Reviteiros</p>
         </div>
     </footer>
+
+    <x-whatsapp-flutuante />
 </body>
 </html>

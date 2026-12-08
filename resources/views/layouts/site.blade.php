@@ -165,7 +165,7 @@
                 <nav aria-label="{{ __('Empresa') }}" class="flex flex-col gap-2 items-start">
                     <strong class="text-white">{{ __('Empresa') }}</strong>
                     <a href="#" class="rv-alvo text-rv-footer-text hover:text-white">{{ __('Para empresas') }}</a>
-                    <a href="{{ config('reviteiros.home.whatsapp_url') }}" class="rv-alvo text-rv-footer-text hover:text-white">{{ __('Suporte via WhatsApp') }}</a>
+                    <a href="{{ config('reviteiros.home.whatsapp_url') }}" target="_blank" rel="noopener" class="rv-alvo text-rv-footer-text hover:text-white">{{ __('Suporte via WhatsApp') }}</a>
                     <a href="#" class="rv-alvo text-rv-footer-text hover:text-white">{{ __('Termos e privacidade') }}</a>
                 </nav>
             </div>
@@ -173,6 +173,8 @@
             <span class="text-[13px] lg:row-start-2 lg:col-start-1 lg:text-[15px]">© {{ date('Y') }} Os Reviteiros · {{ config('reviteiros.home.cnpj') }}</span>
         </div>
     </footer>
+
+    <x-whatsapp-flutuante />
 
     {{-- Barra fixa do celular: aparece depois do hero (ver rv-barra-acao.js) --}}
     <div id="rv-barra-acao" hidden class="fixed inset-x-0 bottom-0 z-40 flex items-center gap-2.5 border-t border-rv-line bg-white/95 px-4 pt-2.5 pb-3.5 backdrop-blur-sm md:hidden">

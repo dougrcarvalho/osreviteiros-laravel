@@ -51,7 +51,7 @@ return [
         // Os botões sempre passam pela rota plugin.download, que conta o download.
         'plugin_arquivo' => 'OsReviteiros_Installer_3.0.exe',
         'plugin_url' => env('REVITEIROS_PLUGIN_URL'),
-        'whatsapp_url' => env('REVITEIROS_WHATSAPP_URL', '#'),
+        'whatsapp_url' => env('REVITEIROS_WHATSAPP_URL') ?: '#', // ex.: https://wa.me/5511999999999
         'cnpj' => 'CNPJ: 41.516.580/0001-51',
         'og_image' => null, // URL absoluta 1200×630; sem valor usa o logo
 

@@ -765,6 +765,20 @@ body {
 }
 .rv-topo:hover { background: var(--rv-azul-medio); }
 
+/* ─── WhatsApp flutuante ──────────────────────────────────── */
+.rv-whatsapp {
+    position: fixed; right: var(--rv-space-5); bottom: var(--rv-space-5); z-index: 35;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #25D366; color: #fff; opacity: .85;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2); transition: opacity .2s;
+}
+.rv-whatsapp:hover, .rv-whatsapp:focus-visible { opacity: 1; }
+/* Home no celular: sobe para não cobrir a barra fixa "Baixar plugin" */
+@media (max-width: 767px) {
+    .rv-com-barra .rv-whatsapp { bottom: 88px; }
+}
+
 /* ─── Área do aluno (/minha-conta) ────────────────────────── */
 .rv-alerta--erro { background: #FFF5F5; color: #9B2C2C; border: 1px solid #FEB2B2; }
 .rv-btn--perigo { background: #C53030; color: #fff; }

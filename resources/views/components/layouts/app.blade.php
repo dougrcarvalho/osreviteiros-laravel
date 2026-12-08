@@ -110,6 +110,7 @@
     </div>
 
     <x-popup-planos />
+    <x-whatsapp-flutuante />
 
     @livewireScriptConfig
 </body>
