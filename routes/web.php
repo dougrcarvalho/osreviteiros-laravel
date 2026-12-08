@@ -104,6 +104,9 @@ Route::get('/arquivos/{path}', [DownloadController::class, 'arquivo'])
     ->middleware('throttle:30,1')
     ->name('arquivos.download');
 
+// Retorno do checkout da Hotmart (página de obrigado)
+Route::view('/obrigado', 'obrigado')->name('obrigado');
+
 // Fabricantes / marcas
 Route::get('/fabricantes', [FabricanteController::class, 'index'])->name('fabricantes.index');
 Route::get('/fabricantes/{fabricante}', [FabricanteController::class, 'show'])->name('fabricantes.show');

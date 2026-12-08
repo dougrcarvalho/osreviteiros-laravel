@@ -61,9 +61,14 @@ class CadastroService
             return null;
         }
 
-        $separador = str_contains($plano->checkout_url, '?') ? '&' : '?';
+        return $this->comComprador($plano->checkout_url, $user);
+    }
 
-        // Hotmart/Eduzz pré-preenchem o e-mail; o webhook usa o mesmo e-mail para achar o usuário
-        return $plano->checkout_url.$separador.http_build_query(['email' => $user->email, 'name' => $user->name]);
+    /** Hotmart/Eduzz pré-preenchem o e-mail; o webhook usa o mesmo e-mail para achar o usuário */
+    public function comComprador(string $checkout, User $user): string
+    {
+        $separador = str_contains($checkout, '?') ? '&' : '?';
+
+        return $checkout.$separador.http_build_query(['email' => $user->email, 'name' => $user->name]);
     }
 }

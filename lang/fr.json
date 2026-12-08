@@ -571,5 +571,14 @@
     "Criamos a sua conta com o e-mail :email. Falta só definir a senha para entrar no site e no plugin.": "Nous avons créé votre compte avec l’e-mail :email. Il ne reste qu’à définir un mot de passe pour accéder au site et au plugin.",
     "Definir minha senha": "Définir mon mot de passe",
     "O link vale por :dias dias. Depois disso, use \"Esqueci minha senha\" na tela de login.": "Le lien est valable :dias jours. Ensuite, utilisez « Mot de passe oublié » sur la page de connexion.",
-    "Assinatura cancelada. Seu acesso continua até :data.": "Abonnement annulé. Votre accès reste actif jusqu’au :data."
+    "Assinatura cancelada. Seu acesso continua até :data.": "Abonnement annulé. Votre accès reste actif jusqu’au :data.",
+    "Obrigado pela assinatura": "Merci pour votre abonnement",
+    "Obrigado pela assinatura!": "Merci pour votre abonnement !",
+    "Assim que o pagamento for confirmado, o acesso é liberado automaticamente.": "Dès que le paiement est confirmé, votre accès est activé automatiquement.",
+    "Se o plano ainda não aparecer, aguarde alguns minutos e atualize a página.": "Si la formule n’apparaît pas encore, patientez quelques minutes puis actualisez la page.",
+    "Ver meu plano": "Voir ma formule",
+    "Ir para a biblioteca": "Aller à la bibliothèque",
+    "Primeira compra? Enviamos um e-mail para você definir a senha. Confira também a caixa de spam.": "Premier achat ? Nous vous avons envoyé un e-mail pour définir votre mot de passe. Vérifiez aussi vos indésirables.",
+    "Já tinha conta? Entre com o mesmo e-mail usado no pagamento.": "Vous aviez déjà un compte ? Connectez-vous avec l’e-mail utilisé pour le paiement.",
+    "Não recebeu o e-mail? Peça um link para criar a senha": "E-mail non reçu ? Demandez un lien pour créer votre mot de passe"
 }

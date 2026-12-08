@@ -212,6 +212,7 @@ gap: 16px;
 - **Hotmart:** planos Basic e Premium
 - **Eduzz:** plano Grátis (cadastro direto)
 - Após pagamento: webhook atualiza `users.plano_id` no banco
+- **Checkout**: links em `CHECKOUT_BASIC_URL` / `CHECKOUT_PREMIUM_URL` (a home lê o `.env`; popup, cadastro e Minha conta leem `planos.checkout_url`, que o `PlanoSeeder` preenche do `.env` a cada deploy). Retorno após o pagamento: `/obrigado` (configurada como página de obrigado na Hotmart).
 - **Eduzz (implementado)**: `POST /wp-json/automatorwp/webhooks/{codigo}` (`routes/webhooks.php`, sem sessão/CSRF), as mesmas URLs do WordPress. O código identifica o plano (`EDUZZ_WEBHOOK_*` no `.env`). `EduzzWebhookService` cria a conta se não existir e cada notificação fica em `webhook_eventos` (com o que foi feito dela).
 - **Hotmart (implementado)**: `POST /webhooks/hotmart/{basic|premium}` (`HotmartWebhookController` / `HotmartWebhookService`), uma URL por plano com **todos os eventos** do produto, autenticada pelo header `X-HOTMART-HOTTOK` (`HOTMART_HOTTOK` no `.env`; vazio = recusa tudo).
   - `PURCHASE_APPROVED`/`COMPLETE` liberam o plano (conta nova recebe o e-mail `AcessoLiberado`, link de 7 dias para definir a senha, broker `convites`).

@@ -202,10 +202,18 @@ class HomeService
     {
         return array_map(fn (array $p) => $p + [
             'precoFmt' => $p['preco'] > 0 ? 'R$ '.Idiomas::numero($p['preco'], 2) : 'R$ 0',
-            'url' => $p['preco'] > 0
-                ? (config("reviteiros.checkout.{$p['slug']}") ?: route('cadastro', ['plano' => $p['slug']]))
-                : route('cadastro'),
+            'url' => $p['preco'] > 0 ? $this->urlAssinar($p['slug']) : route('cadastro'),
         ], $planos);
+    }
+
+    /** Logado vai ao checkout com o e-mail da conta, para o pagamento não criar uma segunda */
+    private function urlAssinar(string $slug): string
+    {
+        if (! $checkout = config("reviteiros.checkout.{$slug}")) {
+            return route('cadastro', ['plano' => $slug]);
+        }
+
+        return ($user = auth()->user()) ? app(CadastroService::class)->comComprador($checkout, $user) : $checkout;
     }
 
     /** Fictícios (`ilustrativo`) só aparecem em ambiente local */

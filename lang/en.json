@@ -571,5 +571,14 @@
     "Criamos a sua conta com o e-mail :email. Falta só definir a senha para entrar no site e no plugin.": "We created your account with the email :email. Just set a password to sign in to the website and the plugin.",
     "Definir minha senha": "Set my password",
     "O link vale por :dias dias. Depois disso, use \"Esqueci minha senha\" na tela de login.": "The link is valid for :dias days. After that, use \"Forgot my password\" on the sign-in page.",
-    "Assinatura cancelada. Seu acesso continua até :data.": "Subscription cancelled. Your access continues until :data."
+    "Assinatura cancelada. Seu acesso continua até :data.": "Subscription cancelled. Your access continues until :data.",
+    "Obrigado pela assinatura": "Thank you for subscribing",
+    "Obrigado pela assinatura!": "Thank you for subscribing!",
+    "Assim que o pagamento for confirmado, o acesso é liberado automaticamente.": "As soon as the payment is confirmed, your access is unlocked automatically.",
+    "Se o plano ainda não aparecer, aguarde alguns minutos e atualize a página.": "If the plan does not show up yet, wait a few minutes and refresh the page.",
+    "Ver meu plano": "See my plan",
+    "Ir para a biblioteca": "Go to the library",
+    "Primeira compra? Enviamos um e-mail para você definir a senha. Confira também a caixa de spam.": "First purchase? We sent you an email to set your password. Check your spam folder too.",
+    "Já tinha conta? Entre com o mesmo e-mail usado no pagamento.": "Already had an account? Sign in with the same email used for the payment.",
+    "Não recebeu o e-mail? Peça um link para criar a senha": "Didn’t get the email? Request a link to create your password"
 }
