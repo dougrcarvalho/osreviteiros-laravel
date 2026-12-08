@@ -565,5 +565,11 @@
     "results": "results",
     "to": "to",
     "Área externa": "Outdoor area",
-    "último download em :data": "last download on :data"
+    "último download em :data": "last download on :data",
+    "Seu acesso ao Os Reviteiros está pronto": "Your Os Reviteiros access is ready",
+    "Olá, :nome!": "Hello, :nome!",
+    "Criamos a sua conta com o e-mail :email. Falta só definir a senha para entrar no site e no plugin.": "We created your account with the email :email. Just set a password to sign in to the website and the plugin.",
+    "Definir minha senha": "Set my password",
+    "O link vale por :dias dias. Depois disso, use \"Esqueci minha senha\" na tela de login.": "The link is valid for :dias days. After that, use \"Forgot my password\" on the sign-in page.",
+    "Assinatura cancelada. Seu acesso continua até :data.": "Subscription cancelled. Your access continues until :data."
 }

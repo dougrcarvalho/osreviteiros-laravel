@@ -7,6 +7,7 @@
                 <form method="POST" action="{{ route('password.update') }}">
                     @csrf
                     <input type="hidden" name="token" value="{{ $token }}">
+                    <input type="hidden" name="convite" value="{{ old('convite', $convite) ? 1 : 0 }}">
 
                     <div class="rv-campo">
                         <label class="rv-label" for="email">{{ __('E-mail') }}</label>

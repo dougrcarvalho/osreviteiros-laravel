@@ -213,7 +213,10 @@ gap: 16px;
 - **Eduzz:** plano Grátis (cadastro direto)
 - Após pagamento: webhook atualiza `users.plano_id` no banco
 - **Eduzz (implementado)**: `POST /wp-json/automatorwp/webhooks/{codigo}` (`routes/webhooks.php`, sem sessão/CSRF), as mesmas URLs do WordPress. O código identifica o plano (`EDUZZ_WEBHOOK_*` no `.env`). `EduzzWebhookService` cria a conta se não existir e cada notificação fica em `webhook_eventos` (com o que foi feito dela).
-- **Hotmart**: webhook ainda não implementado
+- **Hotmart (implementado)**: `POST /webhooks/hotmart/{basic|premium}` (`HotmartWebhookController` / `HotmartWebhookService`), uma URL por plano com **todos os eventos** do produto, autenticada pelo header `X-HOTMART-HOTTOK` (`HOTMART_HOTTOK` no `.env`; vazio = recusa tudo).
+  - `PURCHASE_APPROVED`/`COMPLETE` liberam o plano (conta nova recebe o e-mail `AcessoLiberado`, link de 7 dias para definir a senha, broker `convites`).
+  - `SUBSCRIPTION_CANCELLATION` agenda o downgrade para `date_next_charge` (`solicitacoes_cancelamento.efetivar_em`); imediato se o pagamento estava atrasado. Aplicado por `reviteiros:efetivar-cancelamentos` (de hora em hora; em produção, serviço `scheduler` do `compose.prod.yaml`).
+  - `PURCHASE_REFUNDED`/`CHARGEBACK` tiram o acesso na hora; `PURCHASE_CANCELED` só se a mesma transação o liberou; `PURCHASE_DELAYED` só é registrado.
 
 ---
 
@@ -317,7 +320,7 @@ Usuário logado favorita famílias, texturas e projetos pelo coração (`<x-favo
 
 `ContaController` + views em `resources/views/conta/` (`<x-conta.layout>` com abas): **Meus dados** (só o nome é editável; e-mail só pelo suporte; senha pelo fluxo "esqueci minha senha"), **Plano e assinatura** (plano atual, preço/benefícios da config da home, upgrade, cancelamento, histórico de trocas de `plano_historicos`) e **Histórico de uso** (`UsoService`: downloads totais/por tipo/itens diferentes e lista paginada, filtro `?tipo=`; vem da tabela `downloads`).
 - **Upgrade** = botão para o checkout do plano (`CadastroService::checkoutUrl`, Hotmart); o plano só muda quando o pagamento confirma (webhook) ou a equipe altera. Planos oferecidos: pagos acima do atual, sem o Plus.
-- **Cancelamento**: a cobrança é no gateway, então o site só **registra o pedido** (`solicitacoes_cancelamento`, `CancelamentoService`; grava na Auditoria com `forcar: true`, evento `cancelamento_solicitado`). O plano **não muda** na hora: a equipe cancela no gateway e, **só no fim do período já pago** (o acesso vale até lá), aplica o Grátis (`AssinaturaService::alterarPlano`), que dá o pedido como atendido. O assinante pode desistir enquanto estiver pendente.
+- **Cancelamento**: a cobrança é no gateway, então o pedido feito pelo site só é **registrado** (`solicitacoes_cancelamento`, `CancelamentoService`; grava na Auditoria com `forcar: true`, evento `cancelamento_solicitado`). O plano **não muda** na hora: a equipe cancela no gateway; na Hotmart o webhook agenda o downgrade para o vencimento sozinho (nos demais casos a equipe aplica o Grátis **só no fim do período já pago**). O assinante pode desistir enquanto o gateway não confirmou.
 
 ## Central de ajuda (subdomínio FAQ)
 

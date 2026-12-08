@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\WebhookEvento;
-use Illuminate\Auth\Notifications\ResetPassword;
+use App\Notifications\AcessoLiberado;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Support\Facades\Notification;
 use Tests\Concerns\CriaCatalogo;
@@ -44,7 +44,7 @@ class EduzzWebhookTest extends TestCase
         $this->enviar('cp', 3)->assertOk();
 
         $this->assertSame('premium', $this->plano());
-        Notification::assertSentTo(User::first(), ResetPassword::class);
+        Notification::assertSentTo(User::first(), AcessoLiberado::class);
         $this->assertArrayNotHasKey('api_key', WebhookEvento::first()->payload);
     }
 

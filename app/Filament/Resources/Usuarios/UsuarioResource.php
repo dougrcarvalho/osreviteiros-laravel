@@ -11,6 +11,7 @@ use App\Filament\Resources\Usuarios\RelationManagers\DownloadsRelationManager;
 use App\Filament\Resources\Usuarios\RelationManagers\PlanoHistoricosRelationManager;
 use App\Models\Plano;
 use App\Models\User;
+use App\Services\CancelamentoService;
 use BackedEnum;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
@@ -100,6 +101,10 @@ class UsuarioResource extends Resource
                         ->badge()
                         ->color(fn (User $record) => $record->hasPlano() ? 'warning' : 'gray')
                         ->placeholder('Grátis (sem plano)'),
+                    TextEntry::make('cancelamento_agendado')
+                        ->label('Cancelado na Hotmart, acesso até')
+                        ->state(fn (User $record) => app(CancelamentoService::class)->agendado($record)?->efetivar_em?->format('d/m/Y'))
+                        ->visible(fn (User $record) => app(CancelamentoService::class)->agendado($record) !== null),
                     TextEntry::make('status')->label('Status')->badge(),
                     TextEntry::make('bloqueio_motivo')
                         ->label('Motivo do bloqueio')

@@ -8,9 +8,7 @@ use App\Models\PlanoHistorico;
 use App\Models\User;
 use App\Models\WebhookEvento;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Throwable;
 
 /**
  * Notificações da Eduzz. Cada plano tem a sua URL, então o plano vem da URL e
@@ -144,25 +142,11 @@ class EduzzWebhookService
             : null;
     }
 
-    /** Comprou sem ter conta: cria e envia o link para definir a senha */
     private function criarConta(WebhookEvento $evento): User
     {
-        $payload = $evento->payload;
+        $nome = $this->primeiro($evento->payload, ['cus_name', 'data.buyer.name', 'data.student.name', 'customer.name', 'name']);
 
-        $user = $this->cadastros->cadastrar([
-            'name'     => $this->primeiro($payload, ['cus_name', 'data.buyer.name', 'data.student.name', 'customer.name', 'name']) ?: Str::before($evento->email, '@'),
-            'email'    => $evento->email,
-            'password' => Str::random(40),
-        ]);
-
-        try {
-            Password::sendResetLink(['email' => $user->email]);
-        } catch (Throwable $e) {
-            // Falha no e-mail não pode impedir a liberação do plano
-            report($e);
-        }
-
-        return $user;
+        return $this->cadastros->cadastrarComprador($nome ?: Str::before($evento->email, '@'), $evento->email);
     }
 
     private function situacao(array $payload): ?string

@@ -5,7 +5,11 @@ namespace App\Services;
 use App\Enums\OrigemPlano;
 use App\Models\Plano;
 use App\Models\User;
+use App\Notifications\AcessoLiberado;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
+use Throwable;
 
 class CadastroService
 {
@@ -31,6 +35,21 @@ class CadastroService
         $this->assinaturas->alterarPlano($user, $this->planos->gratis(), OrigemPlano::Cadastro);
 
         event(new Registered($user));
+
+        return $user;
+    }
+
+    /** Comprou sem ter conta: cria e envia o link para definir a senha */
+    public function cadastrarComprador(string $nome, string $email): User
+    {
+        $user = $this->cadastrar(['name' => $nome, 'email' => $email, 'password' => Str::random(40)]);
+
+        try {
+            $user->notify(new AcessoLiberado(Password::broker('convites')->createToken($user)));
+        } catch (Throwable $e) {
+            // Falha no e-mail não pode impedir a liberação do plano
+            report($e);
+        }
 
         return $user;
     }

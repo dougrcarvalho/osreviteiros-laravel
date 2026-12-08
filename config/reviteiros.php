@@ -9,8 +9,12 @@ return [
         'premium' => env('CHECKOUT_PREMIUM_URL'),
     ],
 
-    // Código final da URL de webhook de cada plano (/wp-json/automatorwp/webhooks/{codigo})
+    // Hotmart: /webhooks/hotmart/{plano}, autenticada pelo hottok.
+    // Eduzz: código final da URL de cada plano (/wp-json/automatorwp/webhooks/{codigo})
     'webhooks' => [
+        'hotmart' => [
+            'hottok' => env('HOTMART_HOTTOK'),
+        ],
         'eduzz' => [
             'gratis' => env('EDUZZ_WEBHOOK_GRATIS'),
             'basic' => env('EDUZZ_WEBHOOK_BASIC'),

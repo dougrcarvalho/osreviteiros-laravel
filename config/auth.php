@@ -99,6 +99,13 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // Conta criada por um pagamento: o link para definir a senha vale 7 dias
+        'convites' => [
+            'provider' => 'users',
+            'table' => 'convite_tokens',
+            'expire' => 60 * 24 * 7,
+        ],
     ],
 
     /*

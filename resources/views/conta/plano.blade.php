@@ -58,7 +58,11 @@
         <section class="rv-conta__painel" id="cancelar">
             <h2>{{ __('Cancelar assinatura') }}</h2>
 
-            @if ($pendente)
+            @if ($pendente?->efetivar_em)
+                <div class="rv-alerta rv-alerta--info">
+                    {{ __('Assinatura cancelada. Seu acesso continua até :data.', ['data' => $pendente->efetivar_em->isoFormat('LL')]) }}
+                </div>
+            @elseif ($pendente)
                 <div class="rv-alerta rv-alerta--info">
                     {{ __('Pedido de cancelamento registrado em :data. Nossa equipe vai confirmá-lo em breve.', ['data' => $pendente->created_at->isoFormat('L LT')]) }}
                 </div>

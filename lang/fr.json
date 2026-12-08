@@ -565,5 +565,11 @@
     "results": "résultats",
     "to": "à",
     "Área externa": "Espace extérieur",
-    "último download em :data": "dernier téléchargement le :data"
+    "último download em :data": "dernier téléchargement le :data",
+    "Seu acesso ao Os Reviteiros está pronto": "Votre accès à Os Reviteiros est prêt",
+    "Olá, :nome!": "Bonjour, :nome !",
+    "Criamos a sua conta com o e-mail :email. Falta só definir a senha para entrar no site e no plugin.": "Nous avons créé votre compte avec l’e-mail :email. Il ne reste qu’à définir un mot de passe pour accéder au site et au plugin.",
+    "Definir minha senha": "Définir mon mot de passe",
+    "O link vale por :dias dias. Depois disso, use \"Esqueci minha senha\" na tela de login.": "Le lien est valable :dias jours. Ensuite, utilisez « Mot de passe oublié » sur la page de connexion.",
+    "Assinatura cancelada. Seu acesso continua até :data.": "Abonnement annulé. Votre accès reste actif jusqu’au :data."
 }

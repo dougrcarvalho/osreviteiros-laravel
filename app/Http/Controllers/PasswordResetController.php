@@ -33,7 +33,7 @@ class PasswordResetController extends Controller
 
     public function showReset(Request $request, string $token): View
     {
-        return view('auth.reset-password', ['token' => $token, 'email' => $request->query('email')]);
+        return view('auth.reset-password', ['token' => $token, 'email' => $request->query('email'), 'convite' => $request->boolean('convite')]);
     }
 
     public function reset(Request $request): RedirectResponse
@@ -44,7 +44,8 @@ class PasswordResetController extends Controller
             'password' => ['required', 'confirmed', PasswordRule::defaults()],
         ]);
 
-        $status = Password::reset(
+        // Link de boas-vindas (compra sem conta) tem broker próprio, com validade maior
+        $status = Password::broker($request->boolean('convite') ? 'convites' : null)->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
                 $user->forceFill([
