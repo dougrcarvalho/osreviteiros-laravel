@@ -13,7 +13,7 @@
                     @csrf
                     <div class="rv-campo">
                         <label class="rv-label" for="email">{{ __('E-mail') }}</label>
-                        <input id="email" name="email" type="email" class="rv-input" value="{{ old('email') }}" required autofocus>
+                        <input id="email" name="email" type="email" class="rv-input" value="{{ old('email', auth()->user()?->email) }}" required autofocus>
                         @error('email')<p class="rv-erro-campo">{{ $message }}</p>@enderror
                     </div>
                     <button type="submit" class="rv-btn rv-btn--primary rv-btn--lg">{{ __('Enviar link') }}</button>

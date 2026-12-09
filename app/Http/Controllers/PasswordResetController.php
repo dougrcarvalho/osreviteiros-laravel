@@ -58,6 +58,10 @@ class PasswordResetController extends Controller
             }
         );
 
+        if ($status === Password::PASSWORD_RESET && $request->user()) {
+            return redirect()->route('conta.perfil')->with('success', __('Senha alterada com sucesso.'));
+        }
+
         return $status === Password::PASSWORD_RESET
             ? redirect()->route('login')->with('status', __('Senha redefinida. Faça login com a nova senha.'))
             : back()->withInput($request->only('email'))->withErrors(['email' => __('Link inválido ou expirado.')]);
