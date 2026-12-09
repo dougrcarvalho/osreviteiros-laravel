@@ -48,7 +48,7 @@ Pré-requisito: leia `/root/web/edge/NOVO-SITE.md` (receita "App em container pr
 
 ## Instalador do plugin
 O `.exe` não vai no git. Antes do build (e a cada versão nova), enviar para a pasta do repositório na VPS:
-`scp public/OsReviteiros_Installer_3.0.exe vps:/root/web/osreviteiros/public/` e então `up -d --build` (ele entra na imagem).
+`scp public/Reviteiros-4.0.exe vps:/root/web/osreviteiros/public/` e então `up -d --build` (ele entra na imagem).
 
 ## Central de ajuda (faq.osreviteiros.com.br)
 Mesmo container e banco do site; o Laravel separa pelo host.

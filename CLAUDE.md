@@ -333,7 +333,7 @@ Usuário logado favorita famílias, texturas e projetos pelo coração (`<x-favo
 
 ## Instalador do plugin
 
-Os botões "Baixar plugin" apontam para `GET /plugin/download` (`PluginController`), que grava em `plugin_downloads` e redireciona para `public/OsReviteiros_Installer_3.0.exe` (nome em `reviteiros.home.plugin_arquivo`; `REVITEIROS_PLUGIN_URL` troca o destino por um endereço externo). O total aparece no dashboard do painel. O `.exe` **não vai no git**: em produção, copiar para `public/` do repositório na VPS antes do `up -d --build`.
+Os botões "Baixar plugin" apontam para `GET /plugin/download` (`PluginController`), que grava em `plugin_downloads` e redireciona para `public/Reviteiros-4.0.exe` (nome em `reviteiros.home.plugin_arquivo`; `REVITEIROS_PLUGIN_URL` troca o destino por um endereço externo). O total aparece no dashboard do painel. O `.exe` **não vai no git**: em produção, copiar para `public/` do repositório na VPS antes do `up -d --build`.
 
 ## Painel administrativo (`/admin`, Filament 4)
 
