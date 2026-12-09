@@ -206,14 +206,17 @@ class HomeService
         ], $planos);
     }
 
-    /** Logado vai ao checkout com o e-mail da conta, para o pagamento não criar uma segunda */
+    /** Visitante passa pelo cadastro (que depois leva ao checkout); logado vai direto, com o e-mail da conta para o pagamento não criar uma segunda */
     private function urlAssinar(string $slug): string
     {
-        if (! $checkout = config("reviteiros.checkout.{$slug}")) {
+        $user = auth()->user();
+        $checkout = config("reviteiros.checkout.{$slug}");
+
+        if (! $user || ! $checkout) {
             return route('cadastro', ['plano' => $slug]);
         }
 
-        return ($user = auth()->user()) ? app(CadastroService::class)->comComprador($checkout, $user) : $checkout;
+        return app(CadastroService::class)->comComprador($checkout, $user);
     }
 
     /** Fictícios (`ilustrativo`) só aparecem em ambiente local */

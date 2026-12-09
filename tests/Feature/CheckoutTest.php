@@ -11,12 +11,14 @@ class CheckoutTest extends TestCase
 {
     use CriaCatalogo, DatabaseTruncation;
 
-    public function test_logado_na_home_vai_ao_checkout_com_o_email_da_conta(): void
+    public function test_visitante_vai_ao_cadastro_e_logado_ao_checkout_com_o_email_da_conta(): void
     {
         $this->seedCatalogo();
         config(['reviteiros.checkout.premium' => 'https://pay.hotmart.com/XYZ?off=abc']);
 
-        $this->get(config('app.url').'/')->assertSee('https://pay.hotmart.com/XYZ?off=abc"', false);
+        $this->get(config('app.url').'/')
+            ->assertSee('/cadastro?plano=premium', false)
+            ->assertDontSee('https://pay.hotmart.com/XYZ', false);
 
         $this->actingAs(User::factory()->create(['email' => 'maria@exemplo.com']))
             ->get(config('app.url').'/')
