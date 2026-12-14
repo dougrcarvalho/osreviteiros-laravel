@@ -37,11 +37,12 @@ class MinhaContaTest extends TestCase
         $email = $user->email;
 
         $this->actingAs($user)
-            ->put(route('conta.perfil.atualizar'), ['name' => '  Maria   da Silva ', 'email' => 'outro@x.com', 'plano_id' => 99])
+            ->put(route('conta.perfil.atualizar'), ['name' => '  Maria   da Silva ', 'telefone' => '(11) 91234-5678', 'email' => 'outro@x.com', 'plano_id' => 99])
             ->assertRedirect(route('conta.perfil'));
 
         $user->refresh();
         $this->assertSame('Maria da Silva', $user->name);
+        $this->assertSame('11912345678', $user->telefone);
         $this->assertSame($email, $user->email);
         $this->assertNotSame(99, $user->plano_id);
     }
@@ -49,6 +50,15 @@ class MinhaContaTest extends TestCase
     public function test_nome_e_obrigatorio(): void
     {
         $this->actingAs($this->usuario('gratis'))->put(route('conta.perfil.atualizar'), ['name' => ' '])->assertSessionHasErrors('name');
+    }
+
+    public function test_telefone_e_obrigatorio_e_validado(): void
+    {
+        $this->actingAs($this->usuario('gratis'));
+
+        foreach (['', '1234'] as $telefone) {
+            $this->put(route('conta.perfil.atualizar'), ['name' => 'Maria', 'telefone' => $telefone])->assertSessionHasErrors('telefone');
+        }
     }
 
     private function cartoesDeUpgrade(string $plano): int

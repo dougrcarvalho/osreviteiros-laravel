@@ -27,7 +27,7 @@ class ContaController extends Controller
 
     public function atualizarPerfil(AtualizarPerfilRequest $request): RedirectResponse
     {
-        $request->user()->update(['name' => $request->validated('name')]);
+        $request->user()->update($request->safe()->only(['name', 'telefone']));
 
         return redirect()->route('conta.perfil')->with('success', __('Dados atualizados.'));
     }

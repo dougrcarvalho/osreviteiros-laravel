@@ -14,6 +14,12 @@
                 </div>
 
                 <div class="rv-campo">
+                    <label class="rv-label" for="telefone">{{ __('Telefone (WhatsApp)') }}</label>
+                    <input id="telefone" name="telefone" type="tel" class="rv-input" value="{{ old('telefone', auth()->user()->telefone) }}" placeholder="(11) 91234-5678" maxlength="25" required autocomplete="tel">
+                    @error('telefone')<p class="rv-erro-campo">{{ $message }}</p>@enderror
+                </div>
+
+                <div class="rv-campo">
                     <label class="rv-label" for="email">{{ __('E-mail') }}</label>
                     <input id="email" type="email" class="rv-input" value="{{ auth()->user()->email }}" disabled>
                     <p class="rv-conta__dica">{{ __('Para alterar o e-mail, fale com o suporte.') }}</p>
