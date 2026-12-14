@@ -14,6 +14,11 @@ return [
     |
     */
 
+    // Onboarding: recebe cada conta criada. Vazio = não envia
+    'pluglead' => [
+        'webhook_url' => env('PLUGLEAD_WEBHOOK_URL'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

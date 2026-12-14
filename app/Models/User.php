@@ -21,7 +21,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password', 'plano_id', 'wp_user_id', 'funcao', 'status', 'bloqueio_motivo', 'bloqueado_em'])]
+#[Fillable(['name', 'email', 'telefone', 'password', 'plano_id', 'wp_user_id', 'funcao', 'status', 'bloqueio_motivo', 'bloqueado_em'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser
 {

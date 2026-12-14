@@ -10,3 +10,6 @@ Artisan::command('inspire', function () {
 
 // Downgrade de quem cancelou, no fim do período pago
 Schedule::command('reviteiros:efetivar-cancelamentos')->hourly();
+
+// Envios em fila (Pluglead). Sem worker próprio: o scheduler esvazia a fila a cada minuto
+Schedule::command('queue:work --stop-when-empty')->everyMinute()->withoutOverlapping(10);

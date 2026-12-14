@@ -8,6 +8,7 @@ use App\Models\Plano;
 use App\Models\User;
 use App\Services\AssinaturaService;
 use App\Services\ContaService;
+use App\Services\PlugleadService;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,7 @@ class CreateUsuario extends CreateRecord
             $user = User::create([
                 'name'     => $data['name'],
                 'email'    => $data['email'],
+                'telefone' => $data['telefone'] ?? null,
                 'password' => filled($data['password'] ?? null) ? $data['password'] : Str::random(40),
             ]);
 
@@ -32,6 +34,8 @@ class CreateUsuario extends CreateRecord
 
             return $user;
         });
+
+        app(PlugleadService::class)->avisarCadastro($user);
 
         if ($enviarLink) {
             app(ContaService::class)->enviarLinkSenha($user);

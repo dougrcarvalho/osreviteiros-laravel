@@ -581,5 +581,7 @@
     "Ir para a biblioteca": "Go to the library",
     "Primeira compra? Enviamos um e-mail para você definir a senha. Confira também a caixa de spam.": "First purchase? We sent you an email to set your password. Check your spam folder too.",
     "Já tinha conta? Entre com o mesmo e-mail usado no pagamento.": "Already had an account? Sign in with the same email used for the payment.",
-    "Não recebeu o e-mail? Peça um link para criar a senha": "Didn’t get the email? Request a link to create your password"
+    "Não recebeu o e-mail? Peça um link para criar a senha": "Didn’t get the email? Request a link to create your password",
+    "Telefone (WhatsApp)": "Phone (WhatsApp)",
+    "Informe um telefone válido, com DDD.": "Enter a valid phone number, including the area code."
 }

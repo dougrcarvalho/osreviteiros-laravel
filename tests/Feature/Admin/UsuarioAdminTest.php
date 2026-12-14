@@ -166,6 +166,7 @@ class UsuarioAdminTest extends TestCase
         auth()->logout();
         $this->post('/cadastro', [
             'name' => 'Novo Aluno', 'email' => 'novo@exemplo.com',
+            'telefone' => '(11) 91234-5678',
             'password' => 'SenhaForte123', 'password_confirmation' => 'SenhaForte123',
         ]);
 

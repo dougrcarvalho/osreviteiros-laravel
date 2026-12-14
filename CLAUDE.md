@@ -355,6 +355,10 @@ Demo: `admin@reviteiros.test` / `editor@reviteiros.test` (senha `password`).
 - **Auditoria** (`AuditoriaService` + trait `Auditavel`): registra só ações de **funcionários logados**; senhas nunca são gravadas. Para importações em massa use `semRegistro()`; webhooks usam `registrar(..., forcar: true)` quando fizer sentido.
 - **Downloads**: cada download vira uma linha em `downloads` + `familias.downloads_count` (métricas do dashboard).
 
+## Pluglead (onboarding)
+
+Toda conta criada (site, Eduzz, Hotmart ou painel; funcionários e importação do WP não) é enviada para `PLUGLEAD_WEBHOOK_URL` (`PlugleadService` → job `EnviarCadastroPluglead`; vazio = não envia). O corpo segue o webhook da MyEduzz (`event`, `data.buyer`): conta criada pela Eduzz repassa a notificação original sem os segredos. O telefone é obrigatório no cadastro do site (`users.telefone`, só dígitos; contas antigas ou de webhook podem não ter). A fila é processada pelo `scheduler` a cada minuto; falhas ficam em `failed_jobs`.
+
 ## E-mail (produção)
 
 Local: `MAIL_MAILER=log` ou Mailpit. Na VPS o envio é por SMTP do **Brevo** (relay); não usar Postfix próprio (cai no spam e a porta 25 costuma ser bloqueada). Usado na redefinição de senha e nas ações de atendimento do painel (`ContaActions`).

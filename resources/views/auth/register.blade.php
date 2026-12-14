@@ -36,6 +36,12 @@
                     </div>
 
                     <div class="rv-campo">
+                        <label class="rv-label" for="telefone">{{ __('Telefone (WhatsApp)') }}</label>
+                        <input id="telefone" name="telefone" type="tel" class="rv-input" value="{{ old('telefone') }}" placeholder="(11) 91234-5678" maxlength="25" required autocomplete="tel">
+                        @error('telefone')<p class="rv-erro-campo">{{ $message }}</p>@enderror
+                    </div>
+
+                    <div class="rv-campo">
                         <label class="rv-label" for="password">{{ __('Senha') }}</label>
                         <input id="password" name="password" type="password" class="rv-input" required autocomplete="new-password">
                         @error('password')<p class="rv-erro-campo">{{ $message }}</p>@enderror

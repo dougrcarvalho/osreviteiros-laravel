@@ -94,7 +94,8 @@ class HotmartWebhookService
 
         $user = User::where('email', $evento->email)->first();
         $nova = ! $user;
-        $user ??= $this->cadastros->cadastrarComprador($this->nome($evento), $evento->email);
+        $user ??= $this->cadastros->cadastrarComprador($this->nome($evento), $evento->email,
+            telefone: (string) data_get($evento->payload, 'data.buyer.checkout_phone'));
 
         if ($user->plano && $user->plano->ordem > $plano->ordem) {
             // Cancelou o plano maior e assinou este: entra quando o período pago terminar

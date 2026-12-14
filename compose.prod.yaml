@@ -18,7 +18,7 @@ services:
             proxy:
                 aliases: [osreviteiros-app]
 
-    # Tarefas agendadas (downgrade de assinaturas canceladas)
+    # Tarefas agendadas (downgrade de assinaturas canceladas e fila de envios)
     scheduler:
         image: osreviteiros-app
         container_name: osreviteiros-scheduler

@@ -77,6 +77,7 @@ class UsuarioResource extends Resource
                 ->schema([
                     TextInput::make('name')->label('Nome')->required()->maxLength(255),
                     TextInput::make('email')->label('E-mail')->email()->required()->maxLength(255)->unique(ignoreRecord: true),
+                    TextInput::make('telefone')->label('Telefone (WhatsApp)')->tel()->maxLength(20),
 
                     // Somente na criação; depois, use "Alterar plano" (gera histórico)
                     Select::make('plano_id')

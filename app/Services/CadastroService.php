@@ -16,33 +16,38 @@ class CadastroService
     public function __construct(
         private PlanoService $planos,
         private AssinaturaService $assinaturas,
+        private PlugleadService $pluglead,
     ) {}
 
     /**
      * Todo cadastro nasce no plano grátis. O plano pago escolhido só é
      * aplicado pelo webhook (Hotmart/Eduzz) após a confirmação do pagamento.
      *
-     * @param  array{name: string, email: string, password: string}  $dados
+     * @param  array{name: string, email: string, password: string, telefone?: ?string}  $dados
+     * @param  array|null  $eduzz  notificação da Eduzz que originou a conta
      */
-    public function cadastrar(array $dados): User
+    public function cadastrar(array $dados, ?array $eduzz = null): User
     {
         $user = User::create([
             'name'     => $dados['name'],
             'email'    => $dados['email'],
             'password' => $dados['password'],
+            'telefone' => $dados['telefone'] ?? null,
         ]);
 
         $this->assinaturas->alterarPlano($user, $this->planos->gratis(), OrigemPlano::Cadastro);
 
         event(new Registered($user));
 
+        $this->pluglead->avisarCadastro($user, $eduzz);
+
         return $user;
     }
 
     /** Comprou sem ter conta: cria e envia o link para definir a senha */
-    public function cadastrarComprador(string $nome, string $email): User
+    public function cadastrarComprador(string $nome, string $email, ?array $eduzz = null, ?string $telefone = null): User
     {
-        $user = $this->cadastrar(['name' => $nome, 'email' => $email, 'password' => Str::random(40)]);
+        $user = $this->cadastrar(['name' => $nome, 'email' => $email, 'password' => Str::random(40), 'telefone' => $this->telefone($telefone)], $eduzz);
 
         try {
             $user->notify(new AcessoLiberado(Password::broker('convites')->createToken($user)));
@@ -52,6 +57,14 @@ class CadastroService
         }
 
         return $user;
+    }
+
+    /** Telefone vindo do gateway: só os dígitos, e nada se não parecer um número */
+    private function telefone(?string $telefone): ?string
+    {
+        $limpo = preg_replace('/[^\d+]/', '', (string) $telefone);
+
+        return preg_match('/^\+?\d{10,15}$/', $limpo) ? $limpo : null;
     }
 
     /** URL de checkout do plano escolhido, se for pago */

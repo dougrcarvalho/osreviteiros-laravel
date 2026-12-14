@@ -24,6 +24,7 @@ class CadastroTest extends TestCase
             'name'                  => 'Maria Arquiteta',
             'email'                 => 'maria@exemplo.com',
             'password'              => 'SenhaForte123',
+            'telefone' => '(11) 91234-5678',
             'password_confirmation' => 'SenhaForte123',
         ];
     }
@@ -97,5 +98,14 @@ class CadastroTest extends TestCase
         $this->get('/familias/mesa-teste')->assertRedirect('/acessar-familias-revit-bim/mesa-teste'); // URL anterior
         $this->get('/cadastro?plano=basic')->assertOk();
         $this->get('/login')->assertOk();
+    }
+
+    public function test_telefone_e_obrigatorio_e_salvo_sem_mascara(): void
+    {
+        $this->post('/cadastro', $this->dados(['telefone' => '']))->assertSessionHasErrors('telefone');
+        $this->post('/cadastro', $this->dados(['telefone' => '1234']))->assertSessionHasErrors('telefone');
+
+        $this->post('/cadastro', $this->dados())->assertSessionHasNoErrors();
+        $this->assertSame('11912345678', \App\Models\User::latest('id')->first()->telefone);
     }
 }

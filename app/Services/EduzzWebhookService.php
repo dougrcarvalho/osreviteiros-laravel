@@ -146,7 +146,8 @@ class EduzzWebhookService
     {
         $nome = $this->primeiro($evento->payload, ['cus_name', 'data.buyer.name', 'data.student.name', 'customer.name', 'name']);
 
-        return $this->cadastros->cadastrarComprador($nome ?: Str::before($evento->email, '@'), $evento->email);
+        return $this->cadastros->cadastrarComprador($nome ?: Str::before($evento->email, '@'), $evento->email, $evento->payload,
+            $this->primeiro($evento->payload, ['cus_cel', 'data.buyer.cellphone', 'data.buyer.phone', 'cus_tel']));
     }
 
     private function situacao(array $payload): ?string
