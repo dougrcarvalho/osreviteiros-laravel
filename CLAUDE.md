@@ -355,6 +355,10 @@ Demo: `admin@reviteiros.test` / `editor@reviteiros.test` (senha `password`).
 - **Auditoria** (`AuditoriaService` + trait `Auditavel`): registra só ações de **funcionários logados**; senhas nunca são gravadas. Para importações em massa use `semRegistro()`; webhooks usam `registrar(..., forcar: true)` quando fizer sentido.
 - **Downloads**: cada download vira uma linha em `downloads` + `familias.downloads_count` (métricas do dashboard).
 
+## Rastreamento (GTM e Meta Pixel)
+
+`resources/views/components/rastreamento/` (`head`, `corpo`, `rodape`), incluídos nos 3 layouts (app, home e FAQ); o painel `/admin` não é rastreado. Só liga em produção (`RASTREAMENTO_ATIVO` força). `/redefinir-senha` fica de fora porque a URL leva token e e-mail. O rodapé ignora o prefixo de idioma e o `/page/N/` do infinite scroll ao comparar rotas, e `fbq.disablePushState` evita o `PageView` em dobro. `Purchase` é disparado pela Hotmart, não pelo site. No cadastro, o redirecionamento para o checkout é do servidor: `App\Support\OrigemAnuncio` leva UTMs/`fbclid`/`gclid` da URL do cadastro até a Hotmart (com `src`/`sck`/`xcod`).
+
 ## Pluglead (onboarding)
 
 Toda conta criada (site, Eduzz, Hotmart ou painel; funcionários e importação do WP não) é enviada para `PLUGLEAD_WEBHOOK_URL` (`PlugleadService` → job `EnviarCadastroPluglead`; vazio = não envia). O corpo segue o webhook da MyEduzz (`event`, `data.buyer`): conta criada pela Eduzz repassa a notificação original sem os segredos. O telefone é obrigatório no cadastro do site (`users.telefone`, só dígitos; contas antigas ou de webhook podem não ter). A fila é processada pelo `scheduler` a cada minuto; falhas ficam em `failed_jobs`.

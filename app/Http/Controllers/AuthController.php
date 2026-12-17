@@ -6,6 +6,7 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Services\CadastroService;
 use App\Services\PlanoService;
+use App\Support\OrigemAnuncio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +32,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         if ($checkout = $cadastro->checkoutUrl($planos->porSlug($request->validated('plano')), $user)) {
-            return redirect()->away($checkout);
+            return redirect()->away(OrigemAnuncio::noCheckout($checkout, OrigemAnuncio::daRequisicao($request)));
         }
 
         return redirect()->intended(route('familias.index'))

@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-rastreamento.head />
 
     <title>{{ $title ? $title.' | ' : '' }}Central de ajuda Os Reviteiros</title>
     <meta name="description" content="{{ $description ?: 'Respostas sobre o plugin Os Reviteiros para Revit, planos, conta e pagamentos.' }}">
@@ -19,6 +20,7 @@
     @vite(['resources/css/app.css'])
 </head>
 <body class="min-h-screen flex flex-col">
+    <x-rastreamento.corpo />
     <a href="#conteudo" class="sr-only focus:not-sr-only">Ir para o conteúdo</a>
 
     <header class="rv-faq-topo">
@@ -62,5 +64,7 @@
     </footer>
 
     <x-whatsapp-flutuante />
+
+    <x-rastreamento.rodape />
 </body>
 </html>

@@ -1,6 +1,9 @@
 <?php
 
 return [
+    // GTM, Meta Pixel e eventos (components/rastreamento). Desligado fora de produção para não sujar as métricas
+    'rastreamento' => (bool) env('RASTREAMENTO_ATIVO', env('APP_ENV') === 'production'),
+
     // Links de checkout por plano (Hotmart: pagos, Eduzz: grátis)
     'checkout' => [
         'gratis' => env('CHECKOUT_GRATIS_URL'),

@@ -4,7 +4,8 @@
             <div class="rv-auth">
                 <h1>{{ __('Criar conta') }}</h1>
 
-                <form method="POST" action="{{ route('cadastro') }}">
+                {{-- A origem do anúncio fica na URL do envio para chegar ao checkout --}}
+                <form method="POST" action="{{ route('cadastro', \App\Support\OrigemAnuncio::daRequisicao(request())) }}">
                     @csrf
 
                     <div class="rv-campo">

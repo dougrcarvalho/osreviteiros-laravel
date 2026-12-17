@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-rastreamento.head />
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $seo['title'] }}</title>
@@ -38,6 +39,7 @@
     @endisset
 </head>
 <body>
+    <x-rastreamento.corpo />
 @php
     $pluginUrl = route('plugin.download');
     $totalFamilias = \App\Support\Idiomas::numero(app(\App\Services\HomeService::class)->totalFamilias());
@@ -185,5 +187,7 @@
         <a href="{{ $pluginUrl }}" class="flex min-h-12 flex-none items-center rounded-rv-btn bg-rv-accent px-[18px] text-[15px] font-bold text-white">{{ __('Baixar plugin') }}</a>
     </div>
 </div>
+
+    <x-rastreamento.rodape />
 </body>
 </html>

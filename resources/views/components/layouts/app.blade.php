@@ -9,6 +9,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <x-rastreamento.head />
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ $title ? $title.' | Os Reviteiros' : __('Os Reviteiros — Famílias Revit BIM') }}</title>
@@ -29,6 +30,7 @@
     @livewireStyles
 </head>
 <body class="min-h-screen flex flex-col {{ $lateral ? 'rv-com-lateral' : '' }}">
+    <x-rastreamento.corpo />
     @if ($lateral)
     <aside class="rv-lateral">
         <a href="{{ route('familias.index') }}" class="rv-lateral__logo" aria-label="{{ __('Os Reviteiros — início') }}" title="Os Reviteiros">
@@ -113,5 +115,7 @@
     <x-whatsapp-flutuante />
 
     @livewireScriptConfig
+
+    <x-rastreamento.rodape />
 </body>
 </html>
